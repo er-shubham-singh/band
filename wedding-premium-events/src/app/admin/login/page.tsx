@@ -3,19 +3,15 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Lock, Mail, User, ShieldCheck } from 'lucide-react'
+import { Lock, Mail } from 'lucide-react'
 import { clientApiFetch } from '@/lib/api'
 
 export default function AdminLoginPage() {
   const router = useRouter()
-  const [needsSetup, setNeedsSetup] = useState(false)
-  const [requiresSecret, setRequiresSecret] = useState(false)
-  const [loadingStatus, setLoadingStatus] = useState(true)
+  const [checkingSession, setCheckingSession] = useState(true)
 
-  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [bootstrapSecret, setBootstrapSecret] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
 
@@ -25,15 +21,7 @@ export default function AdminLoginPage() {
         router.replace('/admin/dashboard')
       })
       .catch(() => {
-        clientApiFetch<{ needsSetup: boolean; requiresBootstrapSecret: boolean }>(
-          '/admin/auth/status'
-        )
-          .then((res) => {
-            setNeedsSetup(res.data.needsSetup)
-            setRequiresSecret(res.data.requiresBootstrapSecret)
-          })
-          .catch(() => {})
-          .finally(() => setLoadingStatus(false))
+        setCheckingSession(false)
       })
   }, [router])
 
@@ -43,25 +31,13 @@ export default function AdminLoginPage() {
     setError('')
 
     try {
-      if (needsSetup) {
-        await clientApiFetch('/admin/auth/bootstrap', {
-          method: 'POST',
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            password,
-            bootstrapSecret: bootstrapSecret.trim() || undefined,
-          }),
-        })
-      } else {
-        await clientApiFetch('/admin/auth/login', {
-          method: 'POST',
-          body: JSON.stringify({
-            email: email.trim(),
-            password,
-          }),
-        })
-      }
+      await clientApiFetch('/admin/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+        }),
+      })
       router.replace('/admin/dashboard')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed')
@@ -92,16 +68,14 @@ export default function AdminLoginPage() {
               color: 'var(--maroon)',
             }}
           >
-            {needsSetup ? 'Initialize Admin Account' : 'Admin Blog Sign In'}
+            Admin Blog Sign In
           </h1>
           <p className="text-xs text-[#5c3a2a] mt-1">
-            {needsSetup
-              ? 'No admin exists yet. Create your initial administrator account.'
-              : 'Sign in to manage wedding articles, categories, media, and SEO.'}
+            Sign in to manage wedding articles, categories, media, and SEO.
           </p>
         </div>
 
-        {loadingStatus ? (
+        {checkingSession ? (
           <p className="text-center text-sm text-slate-500 py-8">
             Checking authentication service...
           </p>
@@ -110,25 +84,6 @@ export default function AdminLoginPage() {
             {error && (
               <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-2.5 text-xs text-red-700 font-medium">
                 {error}
-              </div>
-            )}
-
-            {needsSetup && (
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#5c3a2a] mb-1.5">
-                  Admin Name
-                </label>
-                <div className="relative">
-                  <User className="h-4 w-4 text-[#b8933f] absolute left-3.5 top-3.5" />
-                  <input
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Great Popular Band Admin"
-                    className="w-full rounded-xl border border-[#b8933f]/30 bg-white pl-10 pr-4 py-2.5 text-sm outline-none focus:border-[#9b1c1c]"
-                  />
-                </div>
               </div>
             )}
 
@@ -158,7 +113,6 @@ export default function AdminLoginPage() {
                 <input
                   type="password"
                   required
-                  minLength={needsSetup ? 8 : 1}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
@@ -167,35 +121,12 @@ export default function AdminLoginPage() {
               </div>
             </div>
 
-            {needsSetup && requiresSecret && (
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#5c3a2a] mb-1.5">
-                  Bootstrap Secret
-                </label>
-                <div className="relative">
-                  <ShieldCheck className="h-4 w-4 text-[#b8933f] absolute left-3.5 top-3.5" />
-                  <input
-                    type="password"
-                    required
-                    value={bootstrapSecret}
-                    onChange={(e) => setBootstrapSecret(e.target.value)}
-                    placeholder="ADMIN_BOOTSTRAP_SECRET"
-                    className="w-full rounded-xl border border-[#b8933f]/30 bg-white pl-10 pr-4 py-2.5 text-sm outline-none focus:border-[#9b1c1c]"
-                  />
-                </div>
-              </div>
-            )}
-
             <button
               type="submit"
               disabled={submitting}
               className="btn-gold w-full text-center mt-2 disabled:opacity-50"
             >
-              {submitting
-                ? 'Please wait...'
-                : needsSetup
-                ? 'Create Admin & Enter Dashboard'
-                : 'Sign In to Dashboard'}
+              {submitting ? 'Please wait...' : 'Sign In to Dashboard'}
             </button>
           </form>
         )}
