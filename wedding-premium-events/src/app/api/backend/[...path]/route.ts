@@ -1,124 +1,353 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getBackendApiUrl, isBackendConfiguredForRuntime } from '@/lib/api'
+import { HttpError } from '@/lib/contentProcessor'
+import {
+  handleAuthBootstrap,
+  handleAuthLogin,
+  handleAuthLogout,
+  handleAuthMe,
+  handleAuthStatus,
+} from '@/lib/supabase/handlers/auth'
+import {
+  handleCreateAdminBlog,
+  handleDashboardStats,
+  handleDeleteAdminBlog,
+  handleDuplicateBlog,
+  handleGetAdminBlog,
+  handleListAdminBlogs,
+  handleUpdateAdminBlog,
+  handleUpdateBlogStatus,
+} from '@/lib/supabase/handlers/blogs'
+import {
+  handleCreateCategory,
+  handleCreateTag,
+  handleDeleteCategory,
+  handleDeleteTag,
+  handleListCategories,
+  handleListTags,
+  handleUpdateCategory,
+  handleUpdateTag,
+} from '@/lib/supabase/handlers/taxonomy'
+import {
+  handleDeleteMedia,
+  handleListMedia,
+  handleUploadMedia,
+  handleUpdateMedia,
+} from '@/lib/supabase/handlers/media'
+import {
+  handleGetAdminSettings,
+  handleUpdateAdminSettings,
+} from '@/lib/supabase/handlers/settings'
+import {
+  handleCancelWebsiteImage,
+  handleGetWebsiteImage,
+  handleListWebsiteImages,
+  handlePublishWebsiteImage,
+  handleRestoreWebsiteImage,
+  handleStageWebsiteImage,
+  handleUploadWebsiteImageFile,
+} from '@/lib/supabase/handlers/websiteImages'
+import {
+  queryPublicBlogBySlug,
+  queryPublicBlogs,
+  queryPublicCategories,
+  queryPublicCategoryBySlug,
+  queryPublicSettings,
+  queryPublicTags,
+  queryPublicWebsiteImagesMap,
+  querySitemapEntries,
+} from '@/lib/supabase/handlers/public'
 
-function stripCookieDomain(cookieStr: string): string {
-  return cookieStr.replace(/;\s*domain=[^;]+/gi, '')
-}
-
-async function proxyRequest(
+async function dispatch(
   request: NextRequest,
   context: { params: Promise<{ path: string[] }> }
 ) {
-  if (!isBackendConfiguredForRuntime()) {
-    console.error(
-      '[api/backend proxy] BACKEND_API_URL is missing or points to localhost in production.'
-    )
-    return NextResponse.json(
-      {
-        success: false,
-        message:
-          'Backend API URL is not configured in production environment variables (BACKEND_API_URL).',
-      },
-      { status: 503 }
-    )
-  }
-
-  const backendBaseUrl = getBackendApiUrl()
   const { path } = await context.params
-  const targetPath = path.join('/')
-  const search = request.nextUrl.search || ''
-  const targetUrl = `${backendBaseUrl}/api/${targetPath}${search}`
-
-  const headers = new Headers()
-  const forwardHeaders = [
-    'authorization',
-    'cookie',
-    'content-type',
-    'x-bootstrap-secret',
-    'origin',
-    'x-forwarded-host',
-    'x-forwarded-proto',
-  ]
-  for (const name of forwardHeaders) {
-    const val = request.headers.get(name)
-    if (val) {
-      headers.set(name, val)
-    }
-  }
-
   const method = request.method.toUpperCase()
-  const hasBody = method !== 'GET' && method !== 'HEAD'
-  const bodyBuffer = hasBody ? await request.arrayBuffer() : undefined
+  const key = `${method} /${path.join('/')}`
 
   try {
-    const backendResponse = await fetch(targetUrl, {
-      method,
-      headers,
-      body: bodyBuffer,
-      cache: 'no-store',
-      signal: AbortSignal.timeout(15000),
-    })
-
-    const responseHeaders = new Headers()
-    const contentType = backendResponse.headers.get('content-type')
-    if (contentType) {
-      responseHeaders.set('content-type', contentType)
+    // Health
+    if (key === 'GET /health') {
+      return NextResponse.json({
+        success: true,
+        status: 'ok',
+        provider: 'supabase',
+      })
     }
 
-    const getSetCookie = (
-      backendResponse.headers as Headers & { getSetCookie?: () => string[] }
-    ).getSetCookie
-    const setCookies =
-      typeof getSetCookie === 'function'
-        ? getSetCookie.call(backendResponse.headers)
-        : []
+    // Admin Auth
+    if (key === 'GET /admin/auth/status') {
+      const r = await handleAuthStatus()
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (key === 'POST /admin/auth/bootstrap') {
+      const r = await handleAuthBootstrap(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (key === 'POST /admin/auth/login') {
+      const r = await handleAuthLogin(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (key === 'POST /admin/auth/logout') {
+      const r = await handleAuthLogout()
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (key === 'GET /admin/auth/me') {
+      const r = await handleAuthMe(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
 
-    if (setCookies.length > 0) {
-      for (const c of setCookies) {
-        responseHeaders.append('set-cookie', stripCookieDomain(c))
+    // Admin Dashboard & Blogs
+    if (key === 'GET /admin/dashboard/stats') {
+      const r = await handleDashboardStats(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (key === 'GET /admin/blogs') {
+      const r = await handleListAdminBlogs(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (key === 'POST /admin/blogs') {
+      const r = await handleCreateAdminBlog(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (path.length === 3 && path[0] === 'admin' && path[1] === 'blogs') {
+      const id = path[2]
+      if (method === 'GET') {
+        const r = await handleGetAdminBlog(request, id)
+        return NextResponse.json(r.body, { status: r.status })
       }
-    } else {
-      const singleCookie = backendResponse.headers.get('set-cookie')
-      if (singleCookie) {
-        responseHeaders.set('set-cookie', stripCookieDomain(singleCookie))
+      if (method === 'PUT') {
+        const r = await handleUpdateAdminBlog(request, id)
+        return NextResponse.json(r.body, { status: r.status })
+      }
+      if (method === 'DELETE') {
+        const r = await handleDeleteAdminBlog(request, id)
+        return NextResponse.json(r.body, { status: r.status })
+      }
+    }
+    if (path.length === 4 && path[0] === 'admin' && path[1] === 'blogs') {
+      const id = path[2]
+      const action = path[3]
+      if (method === 'PATCH' && action === 'status') {
+        const r = await handleUpdateBlogStatus(request, id)
+        return NextResponse.json(r.body, { status: r.status })
+      }
+      if (method === 'POST' && action === 'duplicate') {
+        const r = await handleDuplicateBlog(request, id)
+        return NextResponse.json(r.body, { status: r.status })
       }
     }
 
-    const data = await backendResponse.arrayBuffer()
-    return new NextResponse(data, {
-      status: backendResponse.status,
-      headers: responseHeaders,
-    })
-  } catch (error) {
-    const errMsg = error instanceof Error ? error.message : 'Unknown network error'
-    const causeCode =
-      error instanceof Error &&
-      error.cause &&
-      typeof error.cause === 'object' &&
-      'code' in error.cause
-        ? String((error.cause as { code?: unknown }).code)
-        : undefined
+    // Admin Categories & Tags
+    if (key === 'GET /admin/categories') {
+      const r = await handleListCategories(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (key === 'POST /admin/categories') {
+      const r = await handleCreateCategory(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (path.length === 3 && path[0] === 'admin' && path[1] === 'categories') {
+      if (method === 'PUT') {
+        const r = await handleUpdateCategory(request, path[2])
+        return NextResponse.json(r.body, { status: r.status })
+      }
+      if (method === 'DELETE') {
+        const r = await handleDeleteCategory(request, path[2])
+        return NextResponse.json(r.body, { status: r.status })
+      }
+    }
 
-    console.error(
-      `[api/backend proxy] ${method} /api/${targetPath} failed:`,
-      errMsg,
-      causeCode ? `(${causeCode})` : ''
-    )
+    if (key === 'GET /admin/tags') {
+      const r = await handleListTags(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (key === 'POST /admin/tags') {
+      const r = await handleCreateTag(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (path.length === 3 && path[0] === 'admin' && path[1] === 'tags') {
+      if (method === 'PUT') {
+        const r = await handleUpdateTag(request, path[2])
+        return NextResponse.json(r.body, { status: r.status })
+      }
+      if (method === 'DELETE') {
+        const r = await handleDeleteTag(request, path[2])
+        return NextResponse.json(r.body, { status: r.status })
+      }
+    }
+
+    // Admin Media
+    if (key === 'GET /admin/media') {
+      const r = await handleListMedia(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (key === 'POST /admin/media/upload') {
+      const r = await handleUploadMedia(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (path.length === 3 && path[0] === 'admin' && path[1] === 'media') {
+      if (method === 'PUT') {
+        const r = await handleUpdateMedia(request, path[2])
+        return NextResponse.json(r.body, { status: r.status })
+      }
+      if (method === 'DELETE') {
+        const r = await handleDeleteMedia(request, path[2])
+        return NextResponse.json(r.body, { status: r.status })
+      }
+    }
+
+    // Admin SEO Settings
+    if (key === 'GET /admin/settings') {
+      const r = await handleGetAdminSettings(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (key === 'PUT /admin/settings') {
+      const r = await handleUpdateAdminSettings(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+
+    // Admin Website Image Management
+    if (key === 'GET /admin/website-images') {
+      const r = await handleListWebsiteImages(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (key === 'POST /admin/website-images/upload') {
+      const r = await handleUploadWebsiteImageFile(request)
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (
+      method === 'GET' &&
+      path.length === 3 &&
+      path[0] === 'admin' &&
+      path[1] === 'website-images'
+    ) {
+      const r = await handleGetWebsiteImage(request, path[2])
+      return NextResponse.json(r.body, { status: r.status })
+    }
+    if (
+      path.length === 4 &&
+      path[0] === 'admin' &&
+      path[1] === 'website-images'
+    ) {
+      const id = path[2]
+      const action = path[3]
+      if (method === 'PUT' && action === 'stage') {
+        const r = await handleStageWebsiteImage(request, id)
+        return NextResponse.json(r.body, { status: r.status })
+      }
+      if (method === 'POST' && action === 'publish') {
+        const r = await handlePublishWebsiteImage(request, id)
+        return NextResponse.json(r.body, { status: r.status })
+      }
+      if (method === 'POST' && action === 'cancel') {
+        const r = await handleCancelWebsiteImage(request, id)
+        return NextResponse.json(r.body, { status: r.status })
+      }
+      if (method === 'POST' && action === 'restore') {
+        const r = await handleRestoreWebsiteImage(request, id)
+        return NextResponse.json(r.body, { status: r.status })
+      }
+    }
+
+    // Public API routes
+    if (key === 'GET /public/blogs') {
+      const data = await queryPublicBlogs(request.nextUrl.searchParams)
+      return NextResponse.json({
+        success: true,
+        data,
+        message: 'Public blogs retrieved',
+      })
+    }
+    if (method === 'GET' && path.length === 3 && path[0] === 'public' && path[1] === 'blogs') {
+      const data = await queryPublicBlogBySlug(
+        path[2],
+        request.nextUrl.searchParams.get('previewToken') || undefined
+      )
+      return NextResponse.json({
+        success: true,
+        data,
+        message: 'Article retrieved',
+      })
+    }
+    if (key === 'GET /public/categories') {
+      const data = await queryPublicCategories()
+      return NextResponse.json({
+        success: true,
+        data,
+        message: 'Public categories retrieved',
+      })
+    }
+    if (
+      method === 'GET' &&
+      path.length === 3 &&
+      path[0] === 'public' &&
+      path[1] === 'categories'
+    ) {
+      const page = Math.max(1, Number(request.nextUrl.searchParams.get('page')) || 1)
+      const data = await queryPublicCategoryBySlug(path[2], page)
+      return NextResponse.json({
+        success: true,
+        data,
+        message: 'Category blogs retrieved',
+      })
+    }
+    if (key === 'GET /public/tags') {
+      const data = await queryPublicTags()
+      return NextResponse.json({
+        success: true,
+        data,
+        message: 'Tags retrieved',
+      })
+    }
+    if (key === 'GET /public/settings') {
+      const data = await queryPublicSettings()
+      return NextResponse.json({
+        success: true,
+        data,
+        message: 'Public settings retrieved',
+      })
+    }
+    if (key === 'GET /public/sitemap-entries') {
+      const data = await querySitemapEntries()
+      return NextResponse.json({
+        success: true,
+        data,
+        message: 'Indexable sitemap entries retrieved',
+      })
+    }
+    if (key === 'GET /public/website-images') {
+      const images = await queryPublicWebsiteImagesMap()
+      return NextResponse.json({
+        success: true,
+        data: { images },
+        message: 'Public website image registry retrieved',
+      })
+    }
 
     return NextResponse.json(
-      {
-        success: false,
-        message: `Backend service unavailable: ${errMsg}${
-          causeCode ? ` (${causeCode})` : ''
-        }`,
-      },
-      { status: 502 }
+      { success: false, message: `Route not found: ${key}` },
+      { status: 404 }
+    )
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return NextResponse.json(
+        { success: false, message: error.message },
+        { status: error.statusCode }
+      )
+    }
+
+    const msg = error instanceof Error ? error.message : 'Internal server error'
+    console.error(`[api/backend] ${key} failed:`, msg)
+    return NextResponse.json(
+      { success: false, message: msg },
+      { status: 500 }
     )
   }
 }
 
-export const GET = proxyRequest
-export const POST = proxyRequest
-export const PUT = proxyRequest
-export const PATCH = proxyRequest
-export const DELETE = proxyRequest
+export const GET = dispatch
+export const POST = dispatch
+export const PUT = dispatch
+export const PATCH = dispatch
+export const DELETE = dispatch

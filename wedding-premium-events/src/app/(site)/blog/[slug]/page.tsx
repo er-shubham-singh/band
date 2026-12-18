@@ -10,10 +10,10 @@ import TableOfContents from '@/components/blog/TableOfContents'
 import {
   getSiteUrl,
   resolveMediaUrl,
-  serverFetchPublic,
   type BlogPost,
   type SiteSettings,
 } from '@/lib/api'
+import { serverFetchPublic } from '@/lib/serverPublic'
 import { sanitizeBlogHtml } from '@/lib/sanitize'
 
 export const dynamic = 'force-dynamic'

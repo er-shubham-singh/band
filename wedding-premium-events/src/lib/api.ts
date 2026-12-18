@@ -83,7 +83,7 @@ export interface MediaAsset {
   height?: number | null
   altText?: string
   caption?: string
-  storageProvider: 'cloudinary' | 'gridfs'
+  storageProvider: 'cloudinary' | 'gridfs' | 'supabase'
   url: string
   createdAt?: string
 }
@@ -137,20 +137,10 @@ export function getBackendApiUrl(): string {
 }
 
 export function isBackendConfiguredForRuntime(): boolean {
-  const url = process.env.BACKEND_API_URL?.trim()
-  const isRemoteProd =
-    process.env.VERCEL === '1' ||
-    (process.env.NODE_ENV === 'production' &&
-      Boolean(process.env.NEXT_PUBLIC_SITE_URL) &&
-      !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(
-        process.env.NEXT_PUBLIC_SITE_URL || ''
-      ))
-
-  if (!isRemoteProd) {
-    return true
-  }
-  if (!url) return false
-  return !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url)
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  )
 }
 
 export function resolveMediaUrl(url?: string): string {
@@ -159,37 +149,6 @@ export function resolveMediaUrl(url?: string): string {
     return url
   }
   return `/${url}`
-}
-
-export async function serverFetchPublic<T>(
-  endpoint: string
-): Promise<{ success: boolean; data: T | null }> {
-  if (!isBackendConfiguredForRuntime()) {
-    console.error(
-      `[serverFetchPublic] BACKEND_API_URL is not configured for production (skipping ${endpoint})`
-    )
-    return { success: false, data: null }
-  }
-  try {
-    const res = await fetch(`${getBackendApiUrl()}/api${endpoint}`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(10000),
-    })
-    if (!res.ok) {
-      console.error(
-        `[serverFetchPublic] ${endpoint} returned HTTP ${res.status}`
-      )
-      return { success: false, data: null }
-    }
-    const json = await res.json()
-    return { success: Boolean(json?.success), data: (json?.data as T) ?? null }
-  } catch (error) {
-    console.error(
-      `[serverFetchPublic] Failed to fetch ${endpoint}:`,
-      error instanceof Error ? error.message : error
-    )
-    return { success: false, data: null }
-  }
 }
 
 export async function clientApiFetch<T>(

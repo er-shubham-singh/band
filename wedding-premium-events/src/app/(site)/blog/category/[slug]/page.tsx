@@ -8,11 +8,11 @@ import Pagination from '@/components/blog/Pagination'
 import CTASection from '@/components/site/CTASection'
 import {
   getSiteUrl,
-  serverFetchPublic,
   type BlogPost,
   type Category,
   type PaginationInfo,
 } from '@/lib/api'
+import { serverFetchPublic } from '@/lib/serverPublic'
 
 export const dynamic = 'force-dynamic'
 

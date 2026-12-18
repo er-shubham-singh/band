@@ -9,12 +9,12 @@ import CTASection from '@/components/site/CTASection'
 import {
   getSiteUrl,
   resolveMediaUrl,
-  serverFetchPublic,
   type BlogPost,
   type Category,
   type PaginationInfo,
   type SiteSettings,
 } from '@/lib/api'
+import { serverFetchPublic } from '@/lib/serverPublic'
 
 export const dynamic = 'force-dynamic'
 

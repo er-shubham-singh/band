@@ -1,9 +1,5 @@
 import type React from 'react'
-import {
-  getBackendApiUrl,
-  isBackendConfiguredForRuntime,
-  resolveMediaUrl,
-} from './api'
+import { resolveMediaUrl } from './api'
 
 export interface FocalPoint {
   x: number
@@ -117,26 +113,5 @@ export function resolveWebsiteImage(
       objectFit,
       objectPosition,
     },
-  }
-}
-
-export async function fetchPublicWebsiteImages(): Promise<WebsiteImageMap> {
-  if (!isBackendConfiguredForRuntime()) {
-    return {}
-  }
-  try {
-    const res = await fetch(`${getBackendApiUrl()}/api/public/website-images`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(10000),
-    })
-    if (!res.ok) return {}
-    const json = await res.json()
-    return (json?.data?.images as WebsiteImageMap) || {}
-  } catch (error) {
-    console.error(
-      '[fetchPublicWebsiteImages] Failed:',
-      error instanceof Error ? error.message : error
-    )
-    return {}
   }
 }

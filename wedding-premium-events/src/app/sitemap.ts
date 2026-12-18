@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
-import { getSiteUrl, serverFetchPublic } from '@/lib/api'
+import { getSiteUrl } from '@/lib/api'
+import { serverFetchPublic } from '@/lib/serverPublic'
 
 export const dynamic = 'force-dynamic'
 

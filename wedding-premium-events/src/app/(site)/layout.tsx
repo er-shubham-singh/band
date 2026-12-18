@@ -2,7 +2,7 @@ import React from 'react'
 import Navbar from '@/components/site/Navbar'
 import Footer from '@/components/site/Footer'
 import { WebsiteImagesProvider } from '@/components/site/WebsiteImagesContext'
-import { fetchPublicWebsiteImages } from '@/lib/websiteImages'
+import { fetchPublicWebsiteImages } from '@/lib/serverPublic'
 
 export const dynamic = 'force-dynamic'
 

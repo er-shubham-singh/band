@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { Playfair_Display, Cormorant_Garamond, Outfit } from 'next/font/google'
 import './globals.css'
-import { fetchPublicWebsiteImages, resolveWebsiteImage } from '@/lib/websiteImages'
+import { resolveWebsiteImage } from '@/lib/websiteImages'
+import { fetchPublicWebsiteImages } from '@/lib/serverPublic'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
