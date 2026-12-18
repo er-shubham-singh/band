@@ -21,8 +21,17 @@ function findLocalMongodBinary() {
 }
 
 const connectDb = async () => {
-  try {
-    const dbName = process.env.DB_NAME || 'great_popular_band'
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection
+  }
+
+  if (globalThis.__gpbMongoosePromise) {
+    return globalThis.__gpbMongoosePromise
+  }
+
+  const dbName = process.env.DB_NAME || 'great_popular_band'
+
+  const connectPromise = (async () => {
     let uri = process.env.MONGO_URI
 
     if (
@@ -56,13 +65,21 @@ const connectDb = async () => {
 
     await mongoose.connect(uri, { dbName })
     console.log(`MongoDB connected successfully to database: ${dbName}`)
+    return mongoose.connection
+  })()
+
+  globalThis.__gpbMongoosePromise = connectPromise
+  try {
+    return await connectPromise
   } catch (err) {
-    console.error('MongoDB connection failed:', err)
-    process.exit(1)
+    globalThis.__gpbMongoosePromise = null
+    console.error('MongoDB connection failed:', err.message)
+    throw err
   }
 }
 
 const disconnectDb = async () => {
+  globalThis.__gpbMongoosePromise = null
   await mongoose.disconnect()
   if (memoryServer) {
     await memoryServer.stop()

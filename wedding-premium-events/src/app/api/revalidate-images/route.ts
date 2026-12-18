@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
-import { getBackendApiUrl } from '@/lib/api'
+import { getBackendApiUrl, isBackendConfiguredForRuntime } from '@/lib/api'
 
 export async function POST(request: NextRequest) {
+  if (!isBackendConfiguredForRuntime()) {
+    return NextResponse.json(
+      { success: false, message: 'Backend API URL is not configured' },
+      { status: 503 }
+    )
+  }
+
   try {
     const headers = new Headers()
     const auth = request.headers.get('authorization')
@@ -13,6 +20,7 @@ export async function POST(request: NextRequest) {
     const authCheck = await fetch(`${getBackendApiUrl()}/api/admin/auth/me`, {
       headers,
       cache: 'no-store',
+      signal: AbortSignal.timeout(10000),
     })
 
     if (!authCheck.ok) {

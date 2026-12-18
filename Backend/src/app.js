@@ -7,15 +7,26 @@ import { authRouter } from './routes/auth.routes.js'
 import { adminRoutes } from './routes/admin.routes.js'
 import { publicRoutes } from './routes/public.routes.js'
 import { errorHandler } from './middlewares/errorHandler.js'
+import { ApiError } from './utils/apiError.js'
 
 dotenv.config()
 
 const app = express()
 
-const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:3000')
+const DEFAULT_ALLOWED_ORIGINS = [
+  'http://localhost:3000',
+  'https://greatpopularband.com',
+  'https://www.greatpopularband.com',
+]
+
+const envOrigins = (process.env.CORS_ORIGIN || '')
   .split(',')
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean)
+
+const allowedOrigins = Array.from(
+  new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins])
+)
 
 app.set('trust proxy', 1)
 
@@ -28,10 +39,15 @@ app.use(
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+      if (!origin) {
         return callback(null, true)
       }
-      return callback(new Error('Not allowed by CORS'))
+      const normalized = origin.trim().replace(/\/+$/, '')
+      if (allowedOrigins.includes('*') || allowedOrigins.includes(normalized)) {
+        return callback(null, true)
+      }
+      console.warn(`[CORS] Rejected origin: ${origin}`)
+      return callback(new ApiError(403, 'Not allowed by CORS'))
     },
     credentials: true,
   })
