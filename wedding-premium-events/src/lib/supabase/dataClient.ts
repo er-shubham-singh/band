@@ -1,6 +1,7 @@
 import { createClient as createSupabaseJsClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { NextRequest } from 'next/server'
 import { createClient as createServerCookieClient } from './server'
+import { getPublicSupabaseEnvConfig, SUPABASE_ENV_ERROR_MESSAGE } from './env'
 import { HttpError, toSlug } from '../contentProcessor'
 import type {
   AdminUser,
@@ -13,21 +14,21 @@ import type {
 import type { WebsiteImageRecord } from '../websiteImages'
 
 export function getSupabaseEnv() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()
-  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim()
+  const config = getPublicSupabaseEnvConfig()
   const secretKey =
     process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
     process.env.SUPABASE_SECRET_KEY?.trim() ||
     ''
 
-  if (!url || !publishableKey) {
-    throw new HttpError(
-      503,
-      'Supabase environment variables (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) are not configured.'
-    )
+  if (!config) {
+    throw new HttpError(503, SUPABASE_ENV_ERROR_MESSAGE)
   }
 
-  return { url, publishableKey, secretKey }
+  return {
+    url: config.url,
+    publishableKey: config.publishableKey,
+    secretKey,
+  }
 }
 
 export async function getPublicSupabaseClient(extraHeaders?: Record<string, string>) {

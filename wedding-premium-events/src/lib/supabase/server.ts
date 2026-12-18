@@ -1,26 +1,21 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import { getPublicSupabaseEnvConfig, SUPABASE_ENV_ERROR_MESSAGE } from './env'
 
 export function isSupabaseServerConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-  )
+  return Boolean(getPublicSupabaseEnvConfig())
 }
 
 export async function createClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  const config = getPublicSupabaseEnvConfig()
 
-  if (!url || !key) {
-    throw new Error(
-      'Supabase environment variables (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) are not configured.'
-    )
+  if (!config) {
+    throw new Error(SUPABASE_ENV_ERROR_MESSAGE)
   }
 
   const cookieStore = await cookies()
 
-  return createServerClient(url, key, {
+  return createServerClient(config.url, config.publishableKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll()

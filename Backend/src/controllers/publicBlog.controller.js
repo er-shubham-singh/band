@@ -79,10 +79,10 @@ export const listPublicBlogs = asyncHandler(async (req, res) => {
     BlogPost.countDocuments(filter),
     !q && !categorySlug && !tagSlug && page === 1
       ? BlogPost.findOne({ status: 'published', isFeatured: true })
-          .sort({ publishedAt: -1 })
-          .populate('category', 'name slug')
-          .populate('tags', 'name slug')
-          .select('-contentHtml -contentJson -previewToken')
+        .sort({ publishedAt: -1 })
+        .populate('category', 'name slug')
+        .populate('tags', 'name slug')
+        .select('-contentHtml -contentJson -previewToken')
       : null,
     Category.find().sort({ sortOrder: 1, name: 1 }).lean(),
   ])

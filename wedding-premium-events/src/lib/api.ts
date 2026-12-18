@@ -1,3 +1,5 @@
+import { getPublicSupabaseEnvConfig } from './supabase/env'
+
 export interface Category {
   _id: string
   name: string
@@ -137,10 +139,7 @@ export function getBackendApiUrl(): string {
 }
 
 export function isBackendConfiguredForRuntime(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-  )
+  return Boolean(getPublicSupabaseEnvConfig())
 }
 
 export function resolveMediaUrl(url?: string): string {

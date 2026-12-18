@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server'
-import { createClient, isSupabaseServerConfigured } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
+import { getPublicSupabaseEnvConfig } from '@/lib/supabase/env'
 
 export async function GET() {
-  if (!isSupabaseServerConfigured()) {
+  const config = getPublicSupabaseEnvConfig()
+  if (!config) {
     return NextResponse.json(
       {
         success: false,
@@ -13,8 +15,8 @@ export async function GET() {
     )
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/+$/, '')
-  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
+  const supabaseUrl = config.url.replace(/\/+$/, '')
+  const publishableKey = config.publishableKey
 
   try {
     const supabase = await createClient()

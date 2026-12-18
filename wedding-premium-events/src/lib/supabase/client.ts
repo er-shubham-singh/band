@@ -1,21 +1,16 @@
 import { createBrowserClient } from '@supabase/ssr'
+import { getPublicSupabaseEnvConfig, SUPABASE_ENV_ERROR_MESSAGE } from './env'
 
 export function isSupabaseConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-  )
+  return Boolean(getPublicSupabaseEnvConfig())
 }
 
 export function createClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  const config = getPublicSupabaseEnvConfig()
 
-  if (!url || !key) {
-    throw new Error(
-      'Supabase environment variables (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) are not configured.'
-    )
+  if (!config) {
+    throw new Error(SUPABASE_ENV_ERROR_MESSAGE)
   }
 
-  return createBrowserClient(url, key)
+  return createBrowserClient(config.url, config.publishableKey)
 }
