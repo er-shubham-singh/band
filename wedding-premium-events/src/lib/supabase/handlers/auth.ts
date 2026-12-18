@@ -109,17 +109,43 @@ export async function handleAuthBootstrap(request: NextRequest) {
       password,
       options: { data: { name } },
     })
-    if (signUpErr || !signUpData?.user) {
-      throw new HttpError(400, signUpErr?.message || 'Failed to create admin user')
+
+    let authUser = signUpData?.user || null
+    let authSession = signUpData?.session || null
+
+    if (signUpErr) {
+      const alreadyExists = /already\s*(registered|exists|been\s*registered)/i.test(
+        signUpErr.message
+      )
+      if (!alreadyExists) {
+        throw new HttpError(400, signUpErr.message || 'Failed to create admin user')
+      }
+
+      const { data: signInData, error: signInErr } =
+        await cookieClient.auth.signInWithPassword({ email, password })
+      if (signInErr || !signInData?.user || !signInData?.session) {
+        throw new HttpError(
+          400,
+          signInErr?.message ||
+            'This email is already in Supabase Auth. Confirm the email in Supabase Dashboard and sign in with the same password.'
+        )
+      }
+      authUser = signInData.user
+      authSession = signInData.session
     }
-    if (!signUpData.session) {
+
+    if (!authUser) {
+      throw new HttpError(400, 'Failed to create admin user')
+    }
+    if (!authSession) {
       throw new HttpError(
         400,
-        'Account created in Supabase Auth, but email confirmation is enabled on your Supabase project. Confirm the email (or disable Confirm Email in Supabase Auth settings) and sign in.'
+        'Account created in Supabase Auth, but email confirmation is enabled on your Supabase project. Confirm the email (or disable Confirm Email in Supabase Auth settings) and try again.'
       )
     }
-    userId = signUpData.user.id
-    accessToken = signUpData.session.access_token
+
+    userId = authUser.id
+    accessToken = authSession.access_token
 
     const { error: insertErr } = await cookieClient.from('admin_users').insert({
       id: userId,
