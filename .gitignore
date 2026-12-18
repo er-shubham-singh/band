@@ -10,10 +10,16 @@ npm-debug.log*
 # Environment variables
 .env
 */.env
+*/.env*.local
+
+# Local dev MongoDB data
+.mongo-local-data/
+*/.mongo-local-data/
 
 # Build folders
 build/
 dist/
+*/.next/
 
 # OS files
 .DS_Store

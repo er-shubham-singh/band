@@ -1,81 +1,60 @@
-// import { ApiError } from "../utils/apiError.js";
-// import jwt from "jsonwebtoken";
-// import dotenv from "dotenv";
-// import { User } from "../models/user.models.js";
+import jwt from 'jsonwebtoken'
+import dotenv from 'dotenv'
+import { AdminUser } from '../models/adminUser.model.js'
 
-// dotenv.config();
-
-// export const verifyJwt = async (req, res, next) => {
-//   try {
-//     const token =
-//       req.cookies?.accessToken ||
-//       req.header("Authorization")?.replace("Bearer ", "");
-
-//     if (!token) {
-//       throw new ApiError(401, "Un-Authorized access");
-//     }
-
-//     const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
-
-//     const user = await User.findById(decodedToken?._id);
-
-//     if (!user) {
-//       throw new ApiError(401, "Invalid access token");
-//     }
-
-//     req.user = user;
-//     next(); // pass control to the next middleware
-//   } catch (error) {
-//     next(new ApiError(401, error.message));
-//   }
-// };
-
-
-import { ApiError } from "../utils/apiError.js";
-import jwt from "jsonwebtoken";
-import dotenv from "dotenv";
-import { User } from "../models/user.models.js";
-
-dotenv.config();
-
+dotenv.config()
 
 export const verifyJwt = async (req, res, next) => {
   try {
-    const token =
-      req.cookies?.accessToken ||
-      req.header("Authorization")?.replace("Bearer ", "");
+    const authHeader = req.header('Authorization')
+    const bearerToken =
+      authHeader && authHeader.startsWith('Bearer ')
+        ? authHeader.slice(7).trim()
+        : null
+
+    const token = req.cookies?.accessToken || bearerToken
 
     if (!token) {
       return res.status(401).json({
         success: false,
-        message: "Unauthorized access",
-      });
+        message: 'Unauthorized access',
+      })
     }
 
-    const decodedToken = jwt.verify(
-      token,
-      process.env.ACCESS_TOKEN_SECRET
-    );
+    const secret = process.env.ACCESS_TOKEN_SECRET
+    if (!secret) {
+      return res.status(500).json({
+        success: false,
+        message: 'Server authentication secret is not configured',
+      })
+    }
 
-    const user = await User.findById(decodedToken?._id);
+    const decodedToken = jwt.verify(token, secret)
+    const user = await AdminUser.findById(decodedToken?._id).select('-passwordHash')
 
-    if (!user) {
+    if (!user || !user.isActive) {
       return res.status(401).json({
         success: false,
-        message: "Invalid access token",
-      });
+        message: 'Invalid or inactive admin session',
+      })
     }
 
-    req.user = user;
-
-    return next(); // ✅ SAFE
-
+    req.user = user
+    return next()
   } catch (error) {
-    console.error("JWT ERROR:", error);
-
     return res.status(401).json({
       success: false,
-      message: error.message || "Invalid token",
-    });
+      message: error.message || 'Invalid token',
+    })
   }
-};
+}
+
+export const requireAdmin = (req, res, next) => {
+  if (!req.user || !['admin', 'editor'].includes(req.user.role)) {
+    return res.status(403).json({
+      success: false,
+      message: 'Forbidden: admin privileges required',
+    })
+  }
+  return next()
+}

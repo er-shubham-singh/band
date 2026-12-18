@@ -1,44 +1,61 @@
 import express from 'express'
 import cors from 'cors'
+import cookieParser from 'cookie-parser'
+import helmet from 'helmet'
 import dotenv from 'dotenv'
-dotenv.config()
+import { authRouter } from './routes/auth.routes.js'
+import { adminRoutes } from './routes/admin.routes.js'
+import { publicRoutes } from './routes/public.routes.js'
+import { errorHandler } from './middlewares/errorHandler.js'
 
+dotenv.config()
 
 const app = express()
 
-app.use(cors({
-    origin:process.env.CORS_ORIGIN,
-    credentials:true
-}))
+const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:3000')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean)
 
-app.use(express.json({limit:"16kb"}))
-app.use(express.urlencoded({extend:true, limit:'16kb'}))
+app.set('trust proxy', 1)
 
-app.get("/", (req, res) => {
-  res.send("API is running 🚀");
-});
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+)
 
-import {userRouter} from '../src/routes/user.routes.js'
-import { errorHandler } from './middlewares/errorHandler.js'
-app.use("/api",userRouter)
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+        return callback(null, true)
+      }
+      return callback(new Error('Not allowed by CORS'))
+    },
+    credentials: true,
+  })
+)
 
-/**********Admin Routes **********/
-import { adminRoutes } from './routes/admin.routes.js'
-app.use("/api",adminRoutes)
+app.use(cookieParser())
+app.use(express.json({ limit: '2mb' }))
+app.use(express.urlencoded({ extended: true, limit: '2mb' }))
 
-/**********Canteen Routes **********/
-import { canteenRoutes } from './routes/canteen.routes.js'
-app.use("/api", canteenRoutes)
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Great Popular Band API is running',
+  })
+})
+
+app.get('/api/health', (req, res) => {
+  res.json({ success: true, status: 'ok' })
+})
+
+app.use('/api/admin/auth', authRouter)
+app.use('/api/admin', adminRoutes)
+app.use('/api', publicRoutes)
+
 app.use(errorHandler)
-app.use((err, req, res, next) => {
-  console.error("❌ ERROR STACK:");
-  console.error(err.stack);   // 🔥 FULL ERROR
-  console.error("❌ ERROR MESSAGE:", err.message);
-  console.error("❌ ROUTE:", req.method, req.originalUrl);
 
-  res.status(err.statusCode || 500).json({
-    success: false,
-    message: err.message || "Something went wrong",
-  });
-});
-export {app}
+export { app }

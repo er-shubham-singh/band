@@ -1,0 +1,84 @@
+import type { Metadata } from 'next'
+import { Playfair_Display, Cormorant_Garamond, Outfit } from 'next/font/google'
+import './globals.css'
+import { fetchPublicWebsiteImages, resolveWebsiteImage } from '@/lib/websiteImages'
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '600', '700', '800'],
+  style: ['normal', 'italic'],
+  variable: '--font-playfair',
+  display: 'swap',
+})
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+})
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-outfit',
+  display: 'swap',
+})
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ||
+  'https://www.greatpopularband.com'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const images = await fetchPublicWebsiteImages()
+  const ogImg = resolveWebsiteImage(
+    images,
+    'global.seo.ogDefault',
+    'https://cdn.corenexis.com/files/c/6192992720.jpg',
+    'Great Popular Band Royal Baraat Celebration'
+  )
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: 'Great Popular Band | Wedding & Event Management',
+      template: '%s | Great Popular Band',
+    },
+    description:
+      'Premium wedding and event planning with elegant ceremonies, live music, Punjabi Dhol, DJ on Wheels, royal baggis, vintage cars, and unforgettable celebration design.',
+    icons: {
+      icon: '/image.png',
+    },
+    openGraph: {
+      type: 'website',
+      siteName: 'Great Popular Band',
+      locale: 'en_IN',
+      url: siteUrl,
+      images: [
+        {
+          url: ogImg.desktopUrl,
+          alt: ogImg.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+    },
+  }
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${playfair.variable} ${cormorant.variable} ${outfit.variable}`}
+    >
+      <body className="antialiased">{children}</body>
+    </html>
+  )
+}
