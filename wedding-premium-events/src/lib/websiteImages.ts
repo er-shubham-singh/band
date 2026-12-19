@@ -93,6 +93,8 @@ const LEGACY_SEEDED_ALTS = new Set([
   'Royal Baggi & Horses',
   'Umbrella Lights',
   'Romantic reception lounge',
+  'Wedding team',
+  'Great Popular Band wedding team performing in Dehradun',
 ])
 
 function isLegacyGenericAlt(alt?: string): boolean {

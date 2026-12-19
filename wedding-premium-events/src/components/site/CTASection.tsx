@@ -4,7 +4,14 @@ import React from 'react'
 import Link from 'next/link'
 import { FiArrowRight, FiPhone } from 'react-icons/fi'
 
-export default function CTASection() {
+const DEFAULT_CTA_DESCRIPTION =
+  'Contact our team today to plan your baraat. We offer custom wedding band and DJ packages tailored to your vision and budget.'
+
+export default function CTASection({
+  description = DEFAULT_CTA_DESCRIPTION,
+}: {
+  description?: string
+}) {
   return (
     <section
       className="w-full py-20 sm:py-28 relative overflow-hidden"
@@ -59,8 +66,7 @@ export default function CTASection() {
             className="text-lg mb-10"
             style={{ color: 'rgba(255,255,255,0.78)', fontWeight: 300 }}
           >
-            Contact our team today to plan your baraat. We offer custom wedding band and DJ
-            packages tailored to your vision and budget.
+            {description}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact" className="btn-gold gap-2 text-base">
