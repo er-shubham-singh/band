@@ -7,6 +7,7 @@ import Hero from '@/components/site/Hero'
 import ServiceCard from '@/components/site/ServiceCard'
 import GallerySlider from '@/components/site/GallerySlider'
 import TestimonialCard from '@/components/site/TestimonialCard'
+import FAQSection from '@/components/site/FAQSection'
 import CTASection from '@/components/site/CTASection'
 import ManagedImage from '@/components/site/ManagedImage'
 import services from '@/data/services'
@@ -33,7 +34,7 @@ export default function HomeView() {
             viewport={{ once: true }}
             variants={fadeInUp}
           >
-            <span className="section-label">Everything You Need For A Grand Baraat</span>
+            <span className="section-label">WEDDING BAND &amp; BARAAT SERVICES</span>
             <h2
               className="mt-3 text-3xl sm:text-4xl font-bold"
               style={{
@@ -41,16 +42,16 @@ export default function HomeView() {
                 color: 'var(--maroon)',
               }}
             >
-              Baraat Services That Make Every Entrance Spectacular
+              Wedding Band &amp; DJ on Wheels Services in Dehradun
             </h2>
             <div className="gold-divider w-24 mx-auto mt-5" />
             <p
               className="mt-5 text-lg max-w-2xl mx-auto"
               style={{ color: 'var(--text-mid)', fontWeight: 300 }}
             >
-              From band teams and Punjabi Dhol to vintage cars, royal baggis, and
-              spectacular effects, we deliver premium procession services that keep your
-              celebration moving and memorable.
+              Great Popular Band provides wedding band teams, Punjabi Dhol, DJ on Wheels,
+              vintage cars, royal baggis and umbrella lights across Dehradun. Every service
+              is designed to keep your baraat lively, grand and memorable.
             </p>
           </motion.div>
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -74,7 +75,7 @@ export default function HomeView() {
         </div>
       </section>
 
-      {/* Why Us */}
+      {/* Why Great Popular Band */}
       <section className="w-full py-16 sm:py-24" style={{ background: 'var(--ivory-dark)' }}>
         <div className="section-frame">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
@@ -84,7 +85,7 @@ export default function HomeView() {
               viewport={{ once: true }}
               variants={fadeInUp}
             >
-              <span className="section-label">Why Great Popular Band?</span>
+              <span className="section-label">WHY GREAT POPULAR BAND?</span>
               <h2
                 className="mt-3 text-3xl sm:text-4xl font-bold"
                 style={{
@@ -92,23 +93,24 @@ export default function HomeView() {
                   color: 'var(--maroon)',
                 }}
               >
-                Trusted Baraat Experts Since 1990
+                Trusted Wedding Band in Dehradun Since 1990
               </h2>
               <div className="gold-divider w-20 mt-4" />
               <p
                 className="mt-6 text-lg leading-8"
                 style={{ color: 'var(--text-mid)', fontWeight: 300 }}
               >
-                For more than three decades, Great Popular Band has been part of countless
-                wedding celebrations, carrying forward the traditions of music, joy, and royal
-                wedding processions.
+                Great Popular Band is a Dehradun-based wedding entertainment company with over
+                35 years of experience. We have performed at thousands of weddings across
+                Dehradun, Rishikesh, Haridwar, Roorkee and Mussoorie, carrying forward the
+                tradition of music, joy and royal baraat processions.
               </p>
               <ul className="mt-8 space-y-4">
                 {[
                   'Serving since 1990 with over 35 years of experience',
-                  'Premium band teams, Dhol, DJ on Wheels and royal processions',
+                  'Premium wedding band teams, Dhol, DJ on Wheels and royal processions',
                   'Experienced event coordinators and custom packages',
-                  'Modern sound, lighting, and unforgettable special effects',
+                  'Modern sound, lighting and unforgettable special effects',
                   'On-time, professional service with 100% customer focus',
                 ].map((item) => (
                   <li
@@ -142,7 +144,7 @@ export default function HomeView() {
               className="relative"
             >
               <div
-                className="overflow-hidden rounded-3xl"
+                className="overflow-hidden rounded-3xl aspect-[4/3] bg-[#240808]"
                 style={{
                   boxShadow: '0 20px 60px rgba(155,28,28,0.2)',
                   border: '2px solid rgba(184,147,63,0.2)',
@@ -150,9 +152,13 @@ export default function HomeView() {
               >
                 <ManagedImage
                   imageKey="homepage.whyus.image"
-                  fallbackSrc="https://cdn.corenexis.com/files/c/4531786720.jpg"
-                  fallbackAlt="Dhol performance"
-                  className="w-full h-96 object-cover"
+                  fallbackSrc="/band/one.jpg"
+                  fallbackAlt="Dhol players performing at a wedding baraat in Dehradun"
+                  defaultObjectPosition="50% 25%"
+                  loading="lazy"
+                  width={900}
+                  height={675}
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div
@@ -169,9 +175,9 @@ export default function HomeView() {
                     color: '#1a0a0a',
                   }}
                 >
-                  30+
+                  35+
                 </p>
-                <p className="text-xs font-semibold" style={{ color: 'rgba(26,10,10,0.7)' }}>
+                <p className="text-xs font-semibold" style={{ color: 'rgba(26,10,10,0.75)' }}>
                   Years of
                   <br />
                   Excellence
@@ -192,7 +198,7 @@ export default function HomeView() {
             viewport={{ once: true }}
             variants={fadeInUp}
           >
-            <span className="section-label">Our Gallery</span>
+            <span className="section-label">OUR GALLERY</span>
             <h2
               className="mt-3 text-3xl sm:text-4xl font-bold"
               style={{
@@ -200,7 +206,7 @@ export default function HomeView() {
                 color: 'var(--maroon)',
               }}
             >
-              Memories From Our Celebrations
+              Memories From Our Wedding Celebrations
             </h2>
             <div className="gold-divider w-24 mx-auto mt-5" />
           </motion.div>
@@ -223,7 +229,7 @@ export default function HomeView() {
             viewport={{ once: true }}
             variants={fadeInUp}
           >
-            <span className="section-label">Client Praise</span>
+            <span className="section-label">CLIENT PRAISE</span>
             <h2
               className="mt-3 text-3xl sm:text-4xl font-bold"
               style={{
@@ -238,7 +244,7 @@ export default function HomeView() {
           <div className="grid gap-6 lg:grid-cols-3">
             {testimonials.slice(0, 3).map((item, i) => (
               <motion.div
-                key={item.name}
+                key={`${item.location}-${i}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -250,6 +256,8 @@ export default function HomeView() {
           </div>
         </div>
       </section>
+
+      <FAQSection />
 
       <CTASection />
     </div>

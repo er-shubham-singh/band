@@ -43,7 +43,7 @@ export default function CTASection() {
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="h-px w-16" style={{ background: 'rgba(184,147,63,0.5)' }} />
             <span className="section-label" style={{ color: '#f5e8c8', opacity: 0.7 }}>
-              Book Your Celebration
+              BOOK YOUR CELEBRATION
             </span>
             <div className="h-px w-16" style={{ background: 'rgba(184,147,63,0.5)' }} />
           </div>
@@ -51,16 +51,16 @@ export default function CTASection() {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6"
             style={{ fontFamily: 'var(--font-playfair), Playfair Display, serif' }}
           >
-            Let&apos;s Make Your Wedding
+            Let’s Make Your Wedding{' '}
             <br />
             <span style={{ color: '#f5e8c8', fontStyle: 'italic' }}>Unforgettable</span>
           </h2>
           <p
             className="text-lg mb-10"
-            style={{ color: 'rgba(255,255,255,0.75)', fontWeight: 300 }}
+            style={{ color: 'rgba(255,255,255,0.78)', fontWeight: 300 }}
           >
-            Contact our team today to discuss your dream celebration. We offer custom packages
-            tailored to your vision and budget.
+            Contact our team today to plan your baraat. We offer custom wedding band and DJ
+            packages tailored to your vision and budget.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact" className="btn-gold gap-2 text-base">

@@ -114,8 +114,11 @@ export default function AboutView() {
             >
               <ManagedImage
                 imageKey="about.story.image"
-                fallbackSrc="https://cdn.corenexis.com/files/c/4531786720.jpg"
-                fallbackAlt="Wedding team"
+                fallbackSrc="/band/eight.jpg"
+                fallbackAlt="Great Popular Band wedding team performing in Dehradun"
+                loading="lazy"
+                width={900}
+                height={600}
                 className="w-full h-96 object-cover"
               />
             </div>

@@ -2,14 +2,9 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi'
+import { FiMail, FiPhone, FiMapPin, FiClock, FiCompass } from 'react-icons/fi'
 import ManagedImage from './ManagedImage'
-import {
-  RiInstagramLine,
-  RiFacebookLine,
-  RiYoutubeLine,
-  RiWhatsappLine,
-} from 'react-icons/ri'
+import { RiWhatsappLine } from 'react-icons/ri'
 
 const links = [
   { label: 'Home', href: '/' },
@@ -30,7 +25,7 @@ export default function Footer() {
       }}
     >
       <div className="section-frame pt-16 pb-10">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_0.9fr_1.2fr]">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-5">
@@ -42,6 +37,9 @@ export default function Footer() {
                   imageKey="global.footer.logo"
                   fallbackSrc="/image.png"
                   fallbackAlt="Great Popular Band logo"
+                  loading="lazy"
+                  width={48}
+                  height={48}
                   className="w-full h-full object-cover rounded-full"
                 />
               </div>
@@ -53,43 +51,36 @@ export default function Footer() {
                   Great Popular Band
                 </p>
                 <p
-                  className="text-xs tracking-widest"
-                  style={{ color: 'var(--gold)', opacity: 0.8 }}
+                  className="text-xs tracking-widest uppercase"
+                  style={{ color: 'var(--gold)', opacity: 0.85 }}
                 >
-                  PREMIUM BARAAT ENTERTAINMENT
+                  Premium Baraat Entertainment
                 </p>
               </div>
             </div>
             <p
               className="text-sm leading-7"
-              style={{ color: 'rgba(255,255,255,0.55)', maxWidth: 280 }}
+              style={{ color: 'rgba(255,255,255,0.65)', maxWidth: 320 }}
             >
-              From Dhol parties to royal Baraat processions, we bring your wedding
-              celebrations to life with tradition, energy, and elegance.
+              Wedding band, Dhol and DJ on Wheels in Dehradun. From royal baraat processions
+              to grand entries, we bring your celebration to life with tradition, energy and
+              elegance.
             </p>
             <div className="flex items-center gap-3 mt-6">
-              {[
-                { icon: RiFacebookLine, label: 'Facebook' },
-                { icon: RiInstagramLine, label: 'Instagram' },
-                { icon: RiYoutubeLine, label: 'YouTube' },
-                { icon: RiWhatsappLine, label: 'WhatsApp', href: 'https://wa.me/918630920806' },
-              ].map(({ icon: Icon, label, href }) => (
-                <a
-                  key={label}
-                  href={href || '#'}
-                  target={href ? '_blank' : undefined}
-                  rel={href ? 'noopener noreferrer' : undefined}
-                  aria-label={label}
-                  className="h-9 w-9 flex items-center justify-center rounded-full transition-all hover:bg-[#b8933f] hover:text-[#1a0a0a]"
-                  style={{
-                    background: 'rgba(255,255,255,0.07)',
-                    color: 'rgba(255,255,255,0.6)',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                  }}
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
+              <a
+                href="https://wa.me/918630920806"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp 8630920806"
+                className="h-9 w-9 flex items-center justify-center rounded-full transition-all hover:bg-[#b8933f] hover:text-[#1a0a0a]"
+                style={{
+                  background: 'rgba(255,255,255,0.07)',
+                  color: 'rgba(255,255,255,0.75)',
+                  border: '1px solid rgba(255,255,255,0.12)',
+                }}
+              >
+                <RiWhatsappLine className="h-4 w-4" />
+              </a>
             </div>
           </div>
 
@@ -106,7 +97,7 @@ export default function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm flex items-center gap-2 transition-colors text-white/60 hover:text-[#f5e8c8]"
+                    className="text-sm flex items-center gap-2 transition-colors text-white/65 hover:text-[#f5e8c8]"
                   >
                     <span style={{ color: 'var(--gold)', fontSize: '0.5rem' }}>✦</span>{' '}
                     {l.label}
@@ -125,10 +116,10 @@ export default function Footer() {
               Contact Us
             </p>
 
-            <ul className="space-y-4">
+            <ul className="space-y-3.5">
               <li
                 className="flex items-start gap-3 text-sm"
-                style={{ color: 'rgba(255,255,255,0.75)' }}
+                style={{ color: 'rgba(255,255,255,0.78)' }}
               >
                 <FiPhone
                   className="h-4 w-4 flex-shrink-0 mt-0.5"
@@ -147,7 +138,7 @@ export default function Footer() {
 
               <li
                 className="flex items-start gap-3 text-sm"
-                style={{ color: 'rgba(255,255,255,0.75)' }}
+                style={{ color: 'rgba(255,255,255,0.78)' }}
               >
                 <FiMail
                   className="h-4 w-4 flex-shrink-0 mt-0.5"
@@ -155,7 +146,7 @@ export default function Footer() {
                 />
                 <a
                   href="mailto:greatpopularbanddehradun@gmail.com"
-                  className="hover:underline"
+                  className="hover:underline break-all"
                 >
                   greatpopularbanddehradun@gmail.com
                 </a>
@@ -163,14 +154,38 @@ export default function Footer() {
 
               <li
                 className="flex items-start gap-3 text-sm"
-                style={{ color: 'rgba(255,255,255,0.75)' }}
+                style={{ color: 'rgba(255,255,255,0.78)' }}
               >
                 <FiMapPin
                   className="h-4 w-4 flex-shrink-0 mt-0.5"
                   style={{ color: 'var(--gold)' }}
                 />
                 <span>
-                  Serving Pan India – Uttarakhand, Uttar Pradesh, Delhi NCR &amp; Beyond
+                  72, Tilak Road, Near Sai Baba Mandir, Dehradun, Uttarakhand 248001
+                </span>
+              </li>
+
+              <li
+                className="flex items-start gap-3 text-sm"
+                style={{ color: 'rgba(255,255,255,0.78)' }}
+              >
+                <FiClock
+                  className="h-4 w-4 flex-shrink-0 mt-0.5"
+                  style={{ color: 'var(--gold)' }}
+                />
+                <span>Open 24 hours, 7 days a week</span>
+              </li>
+
+              <li
+                className="flex items-start gap-3 text-sm"
+                style={{ color: 'rgba(255,255,255,0.78)' }}
+              >
+                <FiCompass
+                  className="h-4 w-4 flex-shrink-0 mt-0.5"
+                  style={{ color: 'var(--gold)' }}
+                />
+                <span>
+                  Service Areas: Dehradun, Rishikesh, Haridwar, Roorkee, Mussoorie
                 </span>
               </li>
             </ul>
@@ -212,7 +227,7 @@ export default function Footer() {
         <hr style={{ borderColor: 'rgba(255,255,255,0.08)', margin: '3rem 0 1.5rem' }} />
         <div
           className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
-          style={{ color: 'rgba(255,255,255,0.3)' }}
+          style={{ color: 'rgba(255,255,255,0.45)' }}
         >
           <p>© 2026 Great Popular Band. All rights reserved.</p>
           <p>✦ Designed for Grand Indian Baraat Celebrations ✦</p>

@@ -70,7 +70,7 @@ export async function queryPublicSettings(): Promise<{ settings: SiteSettings }>
           'royal baggi wedding entry',
           'vintage car baraat',
         ],
-        defaultOgImage: 'https://cdn.corenexis.com/files/c/6192992720.jpg',
+        defaultOgImage: '/band/eight.jpg',
         twitterHandle: '',
         organizationName: 'Great Popular Band',
         organizationLogo: '/image.png',

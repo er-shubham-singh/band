@@ -1,29 +1,30 @@
 import type { TestimonialItem } from '../components/site/TestimonialCard'
 
+/**
+ * Draft testimonials from the Great Popular Band homepage content document.
+ * Replace `[Client name]` and copy with verified client names and real reviews before launch.
+ */
 const testimonials: TestimonialItem[] = [
   {
-    name: 'Riya and Varun',
-    location: 'Mumbai, India',
+    name: '[Client name]',
+    location: 'Dehradun',
     message:
-      'White Orchid Events brought our wedding vision to life with elegance and calm professionalism. Every moment felt seamless and beautifully designed.',
+      'The band brought amazing energy to our baraat. The dhol team and DJ on Wheels kept everyone dancing all the way to the venue.',
+    isDraft: true,
   },
   {
-    name: 'Asha and Rohit',
-    location: 'Pune, India',
+    name: '[Client name]',
+    location: 'Rishikesh',
     message:
-      'The team handled our celebration with attention to every detail—from procession logistics to reception ambiance. Our guests still talk about the music.',
+      'Our vintage car entry looked royal and everything ran exactly on time. Guests are still talking about the baraat.',
+    isDraft: true,
   },
   {
-    name: 'Neha and Karan',
-    location: 'Goa, India',
+    name: '[Client name]',
+    location: 'Haridwar',
     message:
-      'From the first consultation to the last dance, they delivered a premium wedding experience. The decor and entertainment were unforgettable.',
-  },
-  {
-    name: 'Priya and Sameer',
-    location: 'Delhi, India',
-    message:
-      'They provided flawless coordination and matched our cultural celebration with premium ceremony music. It was a beautiful, stress-free wedding day.',
+      'From the first call to the last dance, the team was professional and helpful. Truly the best wedding band in Dehradun.',
+    isDraft: true,
   },
 ]
 

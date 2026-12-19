@@ -93,7 +93,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
             {navItems.map((item) => {
               const active = isNavActive(item.href)
               return (
@@ -123,7 +123,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="tel:+918630920806"
-              className="hidden md:inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all"
+              className="hidden lg:inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all"
               style={{
                 background: 'var(--gold-light)',
                 color: 'var(--gold)',
@@ -133,11 +133,11 @@ export default function Navbar() {
               <FiPhone className="h-4 w-4" />
               +91 86309 20806
             </a>
-            {/* Mobile hamburger */}
+            {/* Mobile & Tablet hamburger */}
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="md:hidden h-10 w-10 flex items-center justify-center rounded-full transition-all"
+              className="lg:hidden h-10 w-10 flex items-center justify-center rounded-full transition-all"
               style={{
                 background: 'var(--crimson)',
                 color: 'white',
@@ -151,19 +151,20 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile overlay */}
+      {/* Mobile & Tablet overlay */}
       <div
-        className={`fixed inset-0 z-40 md:hidden transition-all duration-300 ${
+        className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${
           open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         style={{ background: 'rgba(26,10,10,0.55)', backdropFilter: 'blur(4px)' }}
         onClick={() => setOpen(false)}
       />
 
-      {/* Mobile drawer — slides in from RIGHT */}
+      {/* Mobile & Tablet drawer — slides in from RIGHT */}
       <div
-        className={`fixed inset-y-0 right-0 z-50 w-72 md:hidden flex flex-col transition-transform duration-300 ease-in-out ${
-          open ? 'translate-x-0' : 'translate-x-full'
+        aria-hidden={!open}
+        className={`fixed inset-y-0 right-0 z-50 w-72 lg:hidden flex flex-col transition-transform duration-300 ease-in-out ${
+          open ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'
         }`}
         style={{
           background: 'linear-gradient(160deg, #fdf8f1 0%, #fef9f0 100%)',

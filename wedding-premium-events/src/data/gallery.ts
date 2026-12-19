@@ -2,12 +2,13 @@ import type { GalleryItem } from '../components/site/GallerySlider'
 
 const galleryItems: GalleryItem[] = [
   {
-    title: 'Romantic reception lounge',
+    title: 'Romantic wedding reception setup by Great Popular Band',
     category: 'Reception',
     imageKey: 'gallery.featured.reception-lounge',
-    image: 'https://cdn.corenexis.com/files/c/1666331720.jpg',
+    image: '/band/five.jpg',
+    alt: 'Romantic wedding reception setup by Great Popular Band',
     description:
-      'A reception lounge styled with marble, velvet, and subtle green accents.',
+      'A royal wedding and reception celebration styled by Great Popular Band.',
   },
 ]
 
@@ -57,12 +58,38 @@ const bandNames = [
   'forty-three',
 ]
 
+const homepageBandAlts: Record<number, { caption: string; alt: string }> = {
+  0: {
+    caption: 'Dhol player performing in a Dehradun baraat',
+    alt: 'Dhol player performing in a Dehradun baraat',
+  },
+  1: {
+    caption: 'Decorative umbrella lights in a wedding procession',
+    alt: 'Decorative umbrella lights in a wedding procession',
+  },
+  2: {
+    caption: 'Vintage car groom entry in a wedding baraat',
+    alt: 'Groom entry in a decorated vintage car at a Dehradun wedding baraat',
+  },
+  3: {
+    caption: 'Double-layer decorative umbrella lights',
+    alt: 'Double-layer decorative umbrella lights during an evening wedding baraat',
+  },
+  4: {
+    caption: 'Royal baraat lighting and cold pyro entry',
+    alt: 'Groom entry with cold pyros and decorative umbrella lights in Dehradun',
+  },
+}
+
 const bandGalleryItems: GalleryItem[] = bandNames.map((imageName, index) => ({
-  title: `Band celebration ${index + 1}`,
+  title: homepageBandAlts[index]?.caption || `Band celebration ${index + 1}`,
   category: 'Band',
   imageKey: `gallery.band.${index + 1}`,
   image: `/band/${imageName}.jpg`,
-  caption: `Band celebration ${index + 1}`,
+  alt:
+    homepageBandAlts[index]?.alt ||
+    `Great Popular Band wedding baraat celebration photo ${index + 1}`,
+  caption: homepageBandAlts[index]?.caption || `Band celebration ${index + 1}`,
   description: 'Live band moments from premium wedding celebrations.',
 }))
 

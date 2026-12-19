@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const ogImg = resolveWebsiteImage(
     images,
     'global.seo.ogDefault',
-    'https://cdn.corenexis.com/files/c/6192992720.jpg',
+    '/band/eight.jpg',
     'Great Popular Band Royal Baraat Celebration'
   )
 

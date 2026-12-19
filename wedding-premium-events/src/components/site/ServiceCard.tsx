@@ -5,28 +5,37 @@ import Link from 'next/link'
 import ManagedImage from './ManagedImage'
 
 export interface ServiceItem {
+  id?: string
   title: string
   category: string
   imageKey: string
   image: string
+  alt?: string
   description: string
   features: string[]
 }
 
 export default function ServiceCard({ service }: { service: ServiceItem }) {
   return (
-    <div className="card-royal group overflow-hidden flex flex-col">
-      <div className="relative overflow-hidden">
+    <article
+      id={service.id}
+      className="card-royal group overflow-hidden flex flex-col scroll-mt-24 h-full"
+    >
+      <div className="relative overflow-hidden aspect-[4/3] w-full bg-[#240808]">
         <ManagedImage
           imageKey={service.imageKey}
           fallbackSrc={service.image}
-          fallbackAlt={service.title}
-          className="w-full h-auto transition-transform duration-500 group-hover:scale-105"
+          fallbackAlt={service.alt || service.title}
+          defaultObjectPosition="50% 25%"
+          loading="lazy"
+          width={800}
+          height={600}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div
           className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-70"
           style={{
-            background: 'linear-gradient(0deg, rgba(74,14,14,0.6) 0%, transparent 55%)',
+            background: 'linear-gradient(0deg, rgba(74,14,14,0.72) 0%, transparent 55%)',
           }}
         />
         <div className="absolute top-3 left-3">
@@ -40,16 +49,16 @@ export default function ServiceCard({ service }: { service: ServiceItem }) {
             {service.category}
           </span>
         </div>
-        <div className="absolute bottom-3 left-4">
-          <p
-            className="text-white font-bold text-lg"
+        <div className="absolute bottom-3 left-4 right-4">
+          <h3
+            className="text-white font-bold text-lg leading-snug"
             style={{
               fontFamily: 'var(--font-playfair), Playfair Display, serif',
-              opacity: 0.95,
+              opacity: 0.96,
             }}
           >
             {service.title}
-          </p>
+          </h3>
         </div>
       </div>
       <div className="p-6 flex flex-col flex-1">
@@ -69,7 +78,7 @@ export default function ServiceCard({ service }: { service: ServiceItem }) {
         >
           <Link
             href="/contact"
-            className="text-sm font-semibold flex items-center gap-1 transition-all"
+            className="text-sm font-semibold inline-flex items-center gap-1 transition-all"
             style={{ color: 'var(--crimson)' }}
           >
             Book this service{' '}
@@ -77,6 +86,6 @@ export default function ServiceCard({ service }: { service: ServiceItem }) {
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   )
 }

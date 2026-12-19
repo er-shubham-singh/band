@@ -143,7 +143,7 @@ export function isBackendConfiguredForRuntime(): boolean {
 }
 
 export function resolveMediaUrl(url?: string): string {
-  if (!url) return 'https://cdn.corenexis.com/files/c/6192992720.jpg'
+  if (!url) return '/band/eight.jpg'
   if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('/')) {
     return url
   }

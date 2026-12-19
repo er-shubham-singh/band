@@ -79,6 +79,29 @@ export function computeObjectPosition(entry?: Partial<PublicWebsiteImageEntry>):
   return entry.objectPosition || 'center center'
 }
 
+const LEGACY_SEEDED_ALTS = new Set([
+  "India's Premier Wedding Baraat Entertainment by Great Popular Band",
+  'Royal Baggi Entrances and decorated horses',
+  'Energetic Punjabi Dhol performers at a wedding baraat',
+  'DJ On Wheels mobile wedding procession setup',
+  'Decorated vintage car for groom wedding entry',
+  'Dhol performance',
+  'Wedding Band Teams',
+  'Punjabi Dhol',
+  'DJ On Wheels',
+  'Vintage Cars',
+  'Royal Baggi & Horses',
+  'Umbrella Lights',
+  'Romantic reception lounge',
+])
+
+function isLegacyGenericAlt(alt?: string): boolean {
+  if (!alt) return true
+  const trimmed = alt.trim()
+  if (!trimmed) return true
+  return LEGACY_SEEDED_ALTS.has(trimmed) || /^Band celebration \d+$/i.test(trimmed)
+}
+
 export function resolveWebsiteImage(
   map: WebsiteImageMap | undefined,
   imageKey: string,
@@ -94,10 +117,18 @@ export function resolveWebsiteImage(
   imgStyle: React.CSSProperties
 } {
   const entry = map?.[imageKey]
-  const desktopUrl = resolveMediaUrl(entry?.desktopImageUrl || fallbackUrl)
+  const rawDesktop = entry?.desktopImageUrl?.trim()
+  const useFallbackUrl = !rawDesktop || rawDesktop.includes('cdn.corenexis.com')
+  const desktopUrl = resolveMediaUrl(useFallbackUrl ? fallbackUrl : rawDesktop)
   const mobileRaw = entry?.mobileImageUrl?.trim()
-  const mobileUrl = mobileRaw ? resolveMediaUrl(mobileRaw) : ''
-  const alt = entry?.altText || fallbackAlt
+  const mobileUrl =
+    mobileRaw && !mobileRaw.includes('cdn.corenexis.com')
+      ? resolveMediaUrl(mobileRaw)
+      : ''
+  const alt =
+    fallbackAlt && isLegacyGenericAlt(entry?.altText)
+      ? fallbackAlt
+      : entry?.altText || fallbackAlt
   const caption = entry?.caption || ''
   const objectFit = entry?.objectFit || 'cover'
   const objectPosition = computeObjectPosition(entry)
