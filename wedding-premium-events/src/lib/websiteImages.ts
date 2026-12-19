@@ -92,6 +92,8 @@ const LEGACY_SEEDED_ALTS = new Set([
   'Vintage Cars',
   'Royal Baggi & Horses',
   'Umbrella Lights',
+  'Special Effects',
+  'Relationship Managers',
   'Romantic reception lounge',
   'Wedding team',
   'Great Popular Band wedding team performing in Dehradun',

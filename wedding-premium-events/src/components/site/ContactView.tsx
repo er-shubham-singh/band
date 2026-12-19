@@ -1,14 +1,20 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { Suspense, useEffect, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { FiPhone, FiMail, FiMapPin, FiSend } from 'react-icons/fi'
 import { RiWhatsappLine } from 'react-icons/ri'
+import services from '@/data/services'
 
-export default function ContactView() {
+function ContactFormCard() {
+  const searchParams = useSearchParams()
+  const serviceParam = searchParams.get('service') || ''
+
   const [form, setForm] = useState({
     name: '',
     mobile: '',
+    service: '',
     eventFrom: '',
     eventTo: '',
     venue: '',
@@ -17,8 +23,23 @@ export default function ContactView() {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
 
+  useEffect(() => {
+    if (!serviceParam) return
+    const normalized = serviceParam.trim().toLowerCase()
+    const matched = services.find(
+      (s) =>
+        s.slug.toLowerCase() === normalized ||
+        s.title.toLowerCase() === normalized
+    )
+    if (matched) {
+      setForm((prev) => ({ ...prev, service: matched.slug }))
+    }
+  }, [serviceParam])
+
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
   ) => setForm({ ...form, [e.target.name]: e.target.value })
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -26,19 +47,25 @@ export default function ContactView() {
     setError('')
 
     try {
+      const selectedServiceTitle =
+        services.find((s) => s.slug === form.service)?.title || form.service
       const res = await fetch('https://formspree.io/f/mbdedwye', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          service: selectedServiceTitle || 'General Inquiry',
+        }),
       })
       if (res.ok) {
         setSent(true)
         setForm({
           name: '',
           mobile: '',
+          service: '',
           eventFrom: '',
           eventTo: '',
           venue: '',
@@ -52,6 +79,179 @@ export default function ContactView() {
     }
   }
 
+  return sent ? (
+    <div className="card-royal p-10 text-center">
+      <div className="text-5xl mb-4">🎊</div>
+      <h3
+        className="text-2xl font-bold mb-3"
+        style={{
+          fontFamily: 'var(--font-playfair), Playfair Display, serif',
+          color: 'var(--maroon)',
+        }}
+      >
+        Thank You!
+      </h3>
+      <p style={{ color: 'var(--text-mid)' }}>
+        We&apos;ve received your inquiry and will reach out within 24 hours to discuss
+        your celebration.
+      </p>
+    </div>
+  ) : (
+    <form onSubmit={handleSubmit} className="card-royal p-8 space-y-5">
+      <h3
+        className="text-xl font-bold mb-2"
+        style={{
+          fontFamily: 'var(--font-playfair), Playfair Display, serif',
+          color: 'var(--maroon)',
+        }}
+      >
+        Send an Inquiry
+      </h3>
+      {error && (
+        <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5">
+          {error}
+        </p>
+      )}
+      {[
+        {
+          name: 'name' as const,
+          label: 'Your Name',
+          type: 'text',
+          placeholder: 'Rahul & Priya',
+        },
+        {
+          name: 'mobile' as const,
+          label: 'Mobile Number',
+          type: 'tel',
+          placeholder: '+91 98765 43210',
+        },
+      ].map((field) => (
+        <div key={field.name}>
+          <label
+            className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
+            style={{ color: 'var(--gold)' }}
+          >
+            {field.label}
+          </label>
+          <input
+            type={field.type}
+            name={field.name}
+            placeholder={field.placeholder}
+            value={form[field.name]}
+            onChange={handleChange}
+            required
+            className="w-full rounded-xl px-4 py-3 text-sm outline-none transition-all focus:border-[#b8933f]"
+            style={{
+              border: '1px solid rgba(184,147,63,0.2)',
+              background: 'var(--ivory)',
+              color: 'var(--text-dark)',
+            }}
+          />
+        </div>
+      ))}
+
+      <div>
+        <label
+          htmlFor="contact-service-select"
+          className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
+          style={{ color: 'var(--gold)' }}
+        >
+          Service Interested In
+        </label>
+        <select
+          id="contact-service-select"
+          name="service"
+          value={form.service}
+          onChange={handleChange}
+          className="w-full rounded-xl px-4 py-3 text-sm outline-none transition-all focus:border-[#b8933f]"
+          style={{
+            border: '1px solid rgba(184,147,63,0.2)',
+            background: 'var(--ivory)',
+            color: 'var(--text-dark)',
+          }}
+        >
+          <option value="">Select a service (optional)</option>
+          {services.map((s) => (
+            <option key={s.slug} value={s.slug}>
+              {s.title}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {[
+        {
+          name: 'eventFrom' as const,
+          label: 'Event Date From',
+          type: 'date',
+          placeholder: '',
+        },
+        {
+          name: 'eventTo' as const,
+          label: 'Event Date To',
+          type: 'date',
+          placeholder: '',
+        },
+        {
+          name: 'venue' as const,
+          label: 'Event Venue',
+          type: 'text',
+          placeholder: 'Venue name or city',
+        },
+      ].map((field) => (
+        <div key={field.name}>
+          <label
+            className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
+            style={{ color: 'var(--gold)' }}
+          >
+            {field.label}
+          </label>
+          <input
+            type={field.type}
+            name={field.name}
+            placeholder={field.placeholder}
+            value={form[field.name]}
+            onChange={handleChange}
+            required
+            className="w-full rounded-xl px-4 py-3 text-sm outline-none transition-all focus:border-[#b8933f]"
+            style={{
+              border: '1px solid rgba(184,147,63,0.2)',
+              background: 'var(--ivory)',
+              color: 'var(--text-dark)',
+            }}
+          />
+        </div>
+      ))}
+
+      <div>
+        <label
+          className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
+          style={{ color: 'var(--gold)' }}
+        >
+          Message
+        </label>
+        <textarea
+          name="message"
+          rows={4}
+          placeholder="Tell us about your wedding date, venue, and vision..."
+          value={form.message}
+          onChange={handleChange}
+          className="w-full rounded-xl px-4 py-3 text-sm outline-none transition-all resize-none focus:border-[#b8933f]"
+          style={{
+            border: '1px solid rgba(184,147,63,0.2)',
+            background: 'var(--ivory)',
+            color: 'var(--text-dark)',
+          }}
+        />
+      </div>
+      <button type="submit" className="btn-gold w-full gap-2 text-base">
+        <FiSend className="h-4 w-4" /> Send Inquiry
+      </button>
+    </form>
+  )
+}
+
+export default function ContactView() {
   return (
     <div className="w-full">
       <section
@@ -140,8 +340,8 @@ export default function ContactView() {
                 },
                 {
                   icon: FiMapPin,
-                  label: 'Service Area',
-                  val: 'Serving Pan India – Uttarakhand, Uttar Pradesh, Delhi NCR & Beyond',
+                  label: 'Address & Service Areas',
+                  val: '72, Tilak Road, Near Sai Baba Mandir, Dehradun, Uttarakhand 248001 — Serving Dehradun, Rishikesh, Haridwar, Roorkee & Mussoorie',
                   href: null,
                 },
               ].map(({ icon: Icon, label, val, href }, idx) => (
@@ -188,120 +388,15 @@ export default function ContactView() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            {sent ? (
-              <div className="card-royal p-10 text-center">
-                <div className="text-5xl mb-4">🎊</div>
-                <h3
-                  className="text-2xl font-bold mb-3"
-                  style={{
-                    fontFamily: 'var(--font-playfair), Playfair Display, serif',
-                    color: 'var(--maroon)',
-                  }}
-                >
-                  Thank You!
-                </h3>
-                <p style={{ color: 'var(--text-mid)' }}>
-                  We&apos;ve received your inquiry and will reach out within 24 hours to discuss
-                  your celebration.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="card-royal p-8 space-y-5">
-                <h3
-                  className="text-xl font-bold mb-2"
-                  style={{
-                    fontFamily: 'var(--font-playfair), Playfair Display, serif',
-                    color: 'var(--maroon)',
-                  }}
-                >
-                  Send an Inquiry
-                </h3>
-                {error && (
-                  <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5">
-                    {error}
-                  </p>
-                )}
-                {[
-                  {
-                    name: 'name' as const,
-                    label: 'Your Name',
-                    type: 'text',
-                    placeholder: 'Rahul & Priya',
-                  },
-                  {
-                    name: 'mobile' as const,
-                    label: 'Mobile Number',
-                    type: 'tel',
-                    placeholder: '+91 98765 43210',
-                  },
-                  {
-                    name: 'eventFrom' as const,
-                    label: 'Event Date From',
-                    type: 'date',
-                    placeholder: '',
-                  },
-                  {
-                    name: 'eventTo' as const,
-                    label: 'Event Date To',
-                    type: 'date',
-                    placeholder: '',
-                  },
-                  {
-                    name: 'venue' as const,
-                    label: 'Event Venue',
-                    type: 'text',
-                    placeholder: 'Venue name or city',
-                  },
-                ].map((field) => (
-                  <div key={field.name}>
-                    <label
-                      className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                      style={{ color: 'var(--gold)' }}
-                    >
-                      {field.label}
-                    </label>
-                    <input
-                      type={field.type}
-                      name={field.name}
-                      placeholder={field.placeholder}
-                      value={form[field.name]}
-                      onChange={handleChange}
-                      required
-                      className="w-full rounded-xl px-4 py-3 text-sm outline-none transition-all focus:border-[#b8933f]"
-                      style={{
-                        border: '1px solid rgba(184,147,63,0.2)',
-                        background: 'var(--ivory)',
-                        color: 'var(--text-dark)',
-                      }}
-                    />
-                  </div>
-                ))}
-                <div>
-                  <label
-                    className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                    style={{ color: 'var(--gold)' }}
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    name="message"
-                    rows={4}
-                    placeholder="Tell us about your wedding date, venue, and vision..."
-                    value={form.message}
-                    onChange={handleChange}
-                    className="w-full rounded-xl px-4 py-3 text-sm outline-none transition-all resize-none focus:border-[#b8933f]"
-                    style={{
-                      border: '1px solid rgba(184,147,63,0.2)',
-                      background: 'var(--ivory)',
-                      color: 'var(--text-dark)',
-                    }}
-                  />
+            <Suspense
+              fallback={
+                <div className="card-royal p-8 text-sm text-slate-500">
+                  Loading inquiry form...
                 </div>
-                <button type="submit" className="btn-gold w-full gap-2 text-base">
-                  <FiSend className="h-4 w-4" /> Send Inquiry
-                </button>
-              </form>
-            )}
+              }
+            >
+              <ContactFormCard />
+            </Suspense>
           </motion.div>
         </div>
       </section>
