@@ -7,6 +7,7 @@ import ManagedImage from './ManagedImage'
 export interface ServiceItem {
   id?: string
   slug: string
+  detailHref?: string
   title: string
   category: string
   imageKey: string
@@ -29,7 +30,7 @@ export default function ServiceCard({
   const bookHref = showExploreMore && serviceSlug
     ? `/contact?service=${encodeURIComponent(serviceSlug)}`
     : '/contact'
-  const detailHref = `/services/${serviceSlug}`
+  const detailHref = service.detailHref || `/services/${serviceSlug}`
 
   return (
     <article

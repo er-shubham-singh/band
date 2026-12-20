@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { FiMail, FiPhone, FiMapPin, FiClock, FiCompass } from 'react-icons/fi'
 import ManagedImage from './ManagedImage'
 import { RiWhatsappLine } from 'react-icons/ri'
@@ -17,8 +18,12 @@ const links = [
 ]
 
 export default function Footer() {
+  const pathname = usePathname()
+  const hasStickyMobileBar = pathname === '/wedding-band-in-dehradun'
+
   return (
     <footer
+      className={hasStickyMobileBar ? 'pb-16 md:pb-0' : undefined}
       style={{
         background: 'linear-gradient(160deg,#1a0a0a 0%,#2a0e0e 100%)',
         color: 'rgba(255,255,255,0.85)',

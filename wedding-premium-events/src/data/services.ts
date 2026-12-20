@@ -4,6 +4,7 @@ const services: ServiceItem[] = [
   {
     id: 'wedding-band-in-dehradun',
     slug: 'wedding-band-in-dehradun',
+    detailHref: '/wedding-band-in-dehradun',
     title: 'Wedding Band in Dehradun',
     category: 'Entertainment',
     imageKey: 'services.wedding-band-teams',

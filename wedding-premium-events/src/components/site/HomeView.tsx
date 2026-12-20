@@ -100,8 +100,14 @@ export default function HomeView() {
                 className="mt-6 text-lg leading-8"
                 style={{ color: 'var(--text-mid)', fontWeight: 300 }}
               >
-                Great Popular Band is a Dehradun-based wedding entertainment company with over
-                35 years of experience. We have performed at thousands of weddings across
+                Great Popular Band is a trusted{' '}
+                <Link
+                  href="/wedding-band-in-dehradun"
+                  className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c] transition-colors"
+                >
+                  wedding band in Dehradun
+                </Link>{' '}
+                with over 35 years of experience. We have performed at thousands of weddings across
                 Dehradun, Rishikesh, Haridwar, Roorkee and Mussoorie, carrying forward the
                 tradition of music, joy and royal baraat processions.
               </p>
