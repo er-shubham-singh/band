@@ -37,7 +37,7 @@ const sliderItems: HeroSlideItem[] = [
     heading: 'Vintage Car Style',
     body: 'Arrive in timeless style with beautifully decorated vintage and luxury cars crafted to elevate your wedding procession to cinematic heights.',
     buttonText: 'See Car Arrivals',
-    buttonLink: '/services#vintage-cars',
+    buttonLink: '/vintage-car-for-wedding-in-dehradun',
   },
   {
     imageKey: 'homepage.hero.slide4',
@@ -46,7 +46,7 @@ const sliderItems: HeroSlideItem[] = [
     heading: 'DJ on Wheels in Dehradun',
     body: 'A mobile DJ setup with powerful sound and lights that turns your baraat into a moving dance floor.',
     buttonText: 'Explore DJ on Wheels',
-    buttonLink: '/services#dj-on-wheels-in-dehradun',
+    buttonLink: '/dj-on-wheels-in-dehradun',
   },
   {
     imageKey: 'homepage.hero.slide3',
@@ -55,7 +55,7 @@ const sliderItems: HeroSlideItem[] = [
     heading: 'Punjabi Dhol & Nagada',
     body: 'Live dhol beats and nagada rhythms that bring real baraat energy from the first step to the venue gate.',
     buttonText: 'Meet Our Dhol Team',
-    buttonLink: '/services#punjabi-dhol-nagada',
+    buttonLink: '/punjabi-dhol-nagada-in-dehradun',
   },
   {
     imageKey: 'homepage.hero.slide2',

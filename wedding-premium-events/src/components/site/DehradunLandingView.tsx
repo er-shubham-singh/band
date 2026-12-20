@@ -139,8 +139,28 @@ export default function DehradunLandingView() {
                 style={{ color: 'rgba(255,255,255,0.88)', fontWeight: 300 }}
               >
                 Great Popular Band is a wedding band in Dehradun, Uttarakhand, serving
-                families since 1990. We provide live wedding band teams, Punjabi Dhol and
-                Nagada, DJ on Wheels, vintage cars, royal baggi and ghodi, and decorative
+                families since 1990. We provide live wedding band teams,{' '}
+                <Link
+                  href="/punjabi-dhol-nagada-in-dehradun"
+                  className="underline decoration-[#D4AF37]/70 underline-offset-4 hover:text-[#F4D06F]"
+                >
+                  Punjabi Dhol and Nagada
+                </Link>
+                ,{' '}
+                <Link
+                  href="/dj-on-wheels-in-dehradun"
+                  className="underline decoration-[#D4AF37]/70 underline-offset-4 hover:text-[#F4D06F]"
+                >
+                  DJ on Wheels
+                </Link>
+                ,{' '}
+                <Link
+                  href="/vintage-car-for-wedding-in-dehradun"
+                  className="underline decoration-[#D4AF37]/70 underline-offset-4 hover:text-[#F4D06F]"
+                >
+                  vintage car
+                </Link>
+                , royal baggi and ghodi, and decorative
                 umbrella lights for baraats, groom entries and wedding receptions in
                 Dehradun, Rishikesh, Haridwar, Roorkee and Mussoorie.
               </p>

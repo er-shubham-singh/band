@@ -49,9 +49,15 @@ export default function HomeView() {
               className="mt-5 text-lg max-w-2xl mx-auto"
               style={{ color: 'var(--text-mid)', fontWeight: 300 }}
             >
-              Great Popular Band provides wedding band teams, Punjabi Dhol, DJ on Wheels,
-              vintage cars, royal baggis and umbrella lights across Dehradun. Every service
-              is designed to keep your baraat lively, grand and memorable.
+              Great Popular Band provides wedding band teams, Punjabi Dhol,{' '}
+              <Link
+                href="/dj-on-wheels-in-dehradun"
+                className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c] transition-colors"
+              >
+                DJ on Wheels in Dehradun
+              </Link>
+              , vintage cars, royal baggis and umbrella lights for grand processions. Every
+              service is designed to keep your baraat lively, grand and memorable.
             </p>
           </motion.div>
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">

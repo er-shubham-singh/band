@@ -19,6 +19,8 @@ const services: ServiceItem[] = [
   {
     id: 'punjabi-dhol-nagada',
     slug: 'punjabi-dhol-nagada',
+    titleHref: '/punjabi-dhol-nagada-in-dehradun',
+    bookHref: '/punjabi-dhol-nagada-in-dehradun',
     title: 'Punjabi Dhol & Nagada',
     category: 'Procession',
     imageKey: 'services.punjabi-dhol',
@@ -36,6 +38,8 @@ const services: ServiceItem[] = [
   {
     id: 'dj-on-wheels-in-dehradun',
     slug: 'dj-on-wheels-in-dehradun',
+    titleHref: '/dj-on-wheels-in-dehradun',
+    bookHref: '/dj-on-wheels-in-dehradun',
     title: 'DJ on Wheels in Dehradun',
     category: 'Music',
     imageKey: 'services.dj-on-wheels',
@@ -50,6 +54,8 @@ const services: ServiceItem[] = [
   {
     id: 'vintage-cars',
     slug: 'vintage-cars',
+    titleHref: '/vintage-car-for-wedding-in-dehradun',
+    bookHref: '/vintage-car-for-wedding-in-dehradun',
     title: 'Vintage Cars',
     category: 'Procession',
     imageKey: 'services.vintage-cars',

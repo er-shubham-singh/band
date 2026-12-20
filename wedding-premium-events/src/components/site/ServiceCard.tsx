@@ -8,6 +8,8 @@ export interface ServiceItem {
   id?: string
   slug: string
   detailHref?: string
+  titleHref?: string
+  bookHref?: string
   title: string
   category: string
   imageKey: string
@@ -27,9 +29,11 @@ export default function ServiceCard({
   showExploreMore?: boolean
 }) {
   const serviceSlug = service.slug || service.id || ''
-  const bookHref = showExploreMore && serviceSlug
-    ? `/contact?service=${encodeURIComponent(serviceSlug)}`
-    : '/contact'
+  const bookHref =
+    service.bookHref ||
+    (showExploreMore && serviceSlug
+      ? `/contact?service=${encodeURIComponent(serviceSlug)}`
+      : '/contact')
   const detailHref = service.detailHref || `/services/${serviceSlug}`
 
   return (
@@ -73,7 +77,16 @@ export default function ServiceCard({
               opacity: 0.98,
             }}
           >
-            {service.title}
+            {service.titleHref ? (
+              <Link
+                href={service.titleHref}
+                className="hover:text-[#F4D06F] transition-colors"
+              >
+                {service.title}
+              </Link>
+            ) : (
+              service.title
+            )}
           </h3>
         </div>
       </div>
