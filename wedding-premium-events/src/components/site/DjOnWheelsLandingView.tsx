@@ -63,7 +63,7 @@ export default function DjOnWheelsLandingView() {
               </li>
               <li aria-hidden="true">&gt;</li>
               <li style={{ color: '#d4aa5a' }} aria-current="page">
-                DJ on Wheels in Dehradun
+                DJ on Wheels
               </li>
             </ol>
           </nav>
@@ -256,7 +256,7 @@ export default function DjOnWheelsLandingView() {
             <p className="mt-4 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
               Many families in Dehradun now choose a{' '}
               <Link
-                href="/dj-on-wheels-in-dehradun"
+                href="/services/dj-on-wheels-in-dehradun"
                 className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
               >
                 Mobile DJ for wedding
@@ -586,7 +586,7 @@ export default function DjOnWheelsLandingView() {
             <p className="mt-5 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
               Many families book the{' '}
               <Link
-                href="/dj-on-wheels-in-dehradun"
+                href="/services/dj-on-wheels-in-dehradun"
                 className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
               >
                 Baraat DJ
@@ -612,7 +612,7 @@ export default function DjOnWheelsLandingView() {
                 <span style={{ color: 'var(--gold)' }}>✦</span>
                 <span>
                   <Link
-                    href="/punjabi-dhol-nagada-in-dehradun"
+                    href="/services/punjabi-dhol-nagada"
                     className="font-semibold underline decoration-[#b8933f]/70 underline-offset-4 hover:text-[#9b1c1c]"
                   >
                     Punjabi Dhol and Nagada
@@ -624,7 +624,7 @@ export default function DjOnWheelsLandingView() {
                 <span style={{ color: 'var(--gold)' }}>✦</span>
                 <span>
                   <Link
-                    href="/vintage-car-for-wedding-in-dehradun"
+                    href="/services/vintage-cars"
                     className="font-semibold underline decoration-[#b8933f]/70 underline-offset-4 hover:text-[#9b1c1c]"
                   >
                     Vintage car
@@ -772,7 +772,20 @@ export default function DjOnWheelsLandingView() {
                   {step.title}
                 </p>
                 <p className="text-sm leading-6 m-0" style={{ color: 'var(--text-mid)' }}>
-                  {step.description}
+                  {step.step === '04' ? (
+                    <>
+                      Our{' '}
+                      <Link
+                        href="/services/relationship-managers"
+                        className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
+                      >
+                        relationship manager
+                      </Link>{' '}
+                      coordinates the timing and details until the wedding day.
+                    </>
+                  ) : (
+                    step.description
+                  )}
                 </p>
               </div>
             ))}
@@ -898,7 +911,7 @@ export default function DjOnWheelsLandingView() {
           <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
             Great Popular Band has 35+ years of experience and 5000+ weddings providing{' '}
             <Link
-              href="/dj-on-wheels-in-dehradun"
+              href="/services/dj-on-wheels-in-dehradun"
               className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
             >
               DJ on Wheels in Dehradun

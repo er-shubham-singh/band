@@ -63,7 +63,7 @@ export default function VintageCarLandingView() {
               </li>
               <li aria-hidden="true">&gt;</li>
               <li style={{ color: '#d4aa5a' }} aria-current="page">
-                Vintage Car for Wedding in Dehradun
+                Vintage Cars
               </li>
             </ol>
           </nav>
@@ -253,7 +253,7 @@ export default function VintageCarLandingView() {
               and it creates a strong photo moment as the groom reaches the venue. Many
               families choose a{' '}
               <Link
-                href="/vintage-car-for-wedding-in-dehradun"
+                href="/services/vintage-cars"
                 className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
               >
                 decorated car for groom entry
@@ -546,7 +546,7 @@ export default function VintageCarLandingView() {
             <p className="mt-5 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
               Pair your{' '}
               <Link
-                href="/vintage-car-for-wedding-in-dehradun"
+                href="/services/vintage-cars"
                 className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
               >
                 wedding car
@@ -563,12 +563,12 @@ export default function VintageCarLandingView() {
                 {
                   title: 'Punjabi Dhol & Nagada',
                   text: 'For the live baraat beat',
-                  href: '/punjabi-dhol-nagada-in-dehradun',
+                  href: '/services/punjabi-dhol-nagada',
                 },
                 {
                   title: 'DJ on Wheels',
                   text: 'For the moving party',
-                  href: '/dj-on-wheels-in-dehradun',
+                  href: '/services/dj-on-wheels-in-dehradun',
                 },
                 {
                   title: 'Royal Baggi & Ghodi',
@@ -720,7 +720,20 @@ export default function VintageCarLandingView() {
                   {step.title}
                 </p>
                 <p className="text-sm leading-6 m-0" style={{ color: 'var(--text-mid)' }}>
-                  {step.description}
+                  {step.step === '04' ? (
+                    <>
+                      Our{' '}
+                      <Link
+                        href="/services/relationship-managers"
+                        className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
+                      >
+                        relationship manager
+                      </Link>{' '}
+                      coordinates the timing and details until the wedding day.
+                    </>
+                  ) : (
+                    step.description
+                  )}
                 </p>
               </div>
             ))}
@@ -842,7 +855,7 @@ export default function VintageCarLandingView() {
           <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
             Great Popular Band has 35+ years of experience and 5000+ weddings providing{' '}
             <Link
-              href="/vintage-car-for-wedding-in-dehradun"
+              href="/services/vintage-cars"
               className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
             >
               vintage car for wedding in Dehradun

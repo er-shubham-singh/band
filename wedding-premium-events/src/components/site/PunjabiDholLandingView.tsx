@@ -472,7 +472,7 @@ export default function PunjabiDholLandingView() {
             <p className="mt-5 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
               Many families book{' '}
               <Link
-                href="/punjabi-dhol-nagada-in-dehradun"
+                href="/services/punjabi-dhol-nagada"
                 className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
               >
                 dhol and nagada for baraat
@@ -498,7 +498,7 @@ export default function PunjabiDholLandingView() {
                 <span style={{ color: 'var(--gold)' }}>✦</span>
                 <span>
                   <Link
-                    href="/dj-on-wheels-in-dehradun"
+                    href="/services/dj-on-wheels-in-dehradun"
                     className="font-semibold underline decoration-[#b8933f]/70 underline-offset-4 hover:text-[#9b1c1c]"
                   >
                     DJ on Wheels
@@ -510,7 +510,7 @@ export default function PunjabiDholLandingView() {
                 <span style={{ color: 'var(--gold)' }}>✦</span>
                 <span>
                   <Link
-                    href="/vintage-car-for-wedding-in-dehradun"
+                    href="/services/vintage-cars"
                     className="font-semibold underline decoration-[#b8933f]/70 underline-offset-4 hover:text-[#9b1c1c]"
                   >
                     Vintage car
@@ -662,7 +662,20 @@ export default function PunjabiDholLandingView() {
                   {s.title}
                 </h3>
                 <p className="text-sm leading-7 m-0" style={{ color: 'var(--text-mid)' }}>
-                  {s.description}
+                  {s.step === '04' ? (
+                    <>
+                      Our{' '}
+                      <Link
+                        href="/services/relationship-managers"
+                        className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
+                      >
+                        relationship manager
+                      </Link>{' '}
+                      coordinates the timing and details until the wedding day.
+                    </>
+                  ) : (
+                    s.description
+                  )}
                 </p>
               </div>
             ))}
@@ -786,7 +799,7 @@ export default function PunjabiDholLandingView() {
           <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
             Great Popular Band has 35+ years of experience and 5000+ weddings as a trusted{' '}
             <Link
-              href="/punjabi-dhol-nagada-in-dehradun"
+              href="/services/punjabi-dhol-nagada"
               className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
             >
               Punjabi dhol in Dehradun

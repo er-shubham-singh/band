@@ -21,9 +21,13 @@ export default function Footer() {
   const pathname = usePathname()
   const hasStickyMobileBar =
     pathname === '/wedding-band-in-dehradun' ||
-    pathname === '/punjabi-dhol-nagada-in-dehradun' ||
-    pathname === '/dj-on-wheels-in-dehradun' ||
-    pathname === '/vintage-car-for-wedding-in-dehradun'
+    pathname === '/services/punjabi-dhol-nagada' ||
+    pathname === '/services/dj-on-wheels-in-dehradun' ||
+    pathname === '/services/vintage-cars' ||
+    pathname === '/services/royal-baggi-ghodi' ||
+    pathname === '/services/decorative-umbrella-lights' ||
+    pathname === '/services/special-effects' ||
+    pathname === '/services/relationship-managers'
 
   return (
     <footer

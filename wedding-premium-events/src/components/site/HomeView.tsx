@@ -51,7 +51,7 @@ export default function HomeView() {
             >
               Great Popular Band provides wedding band teams, Punjabi Dhol,{' '}
               <Link
-                href="/dj-on-wheels-in-dehradun"
+                href="/services/dj-on-wheels-in-dehradun"
                 className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c] transition-colors"
               >
                 DJ on Wheels in Dehradun
@@ -119,14 +119,42 @@ export default function HomeView() {
               </p>
               <ul className="mt-8 space-y-4">
                 {[
-                  'Serving since 1990 with over 35 years of experience',
-                  'Premium wedding band teams, Dhol, DJ on Wheels and royal processions',
-                  'Experienced event coordinators and custom packages',
-                  'Modern sound, lighting and unforgettable special effects',
-                  'On-time, professional service with 100% customer focus',
+                  {
+                    key: 'since-1990',
+                    content: 'Serving since 1990 with over 35 years of experience',
+                  },
+                  {
+                    key: 'baraat-lineup',
+                    content:
+                      'Premium wedding band teams, Dhol, DJ on Wheels and royal processions',
+                  },
+                  {
+                    key: 'coordinators',
+                    content: (
+                      <>
+                        <Link
+                          href="/services/relationship-managers"
+                          className="underline decoration-[#b8933f]/70 underline-offset-4 hover:text-[#9b1c1c] transition-colors"
+                        >
+                          Experienced event coordinators
+                        </Link>{' '}
+                        and custom packages
+                      </>
+                    ),
+                  },
+                  {
+                    key: 'effects',
+                    content:
+                      'Modern sound, lighting and unforgettable special effects',
+                  },
+                  {
+                    key: 'customer-focus',
+                    content:
+                      'On-time, professional service with 100% customer focus',
+                  },
                 ].map((item) => (
                   <li
-                    key={item}
+                    key={item.key}
                     className="flex items-center gap-3 text-sm font-medium"
                     style={{ color: 'var(--text-mid)' }}
                   >
@@ -139,7 +167,7 @@ export default function HomeView() {
                     >
                       ✓
                     </span>
-                    {item}
+                    <span>{item.content}</span>
                   </li>
                 ))}
               </ul>

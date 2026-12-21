@@ -19,8 +19,7 @@ const services: ServiceItem[] = [
   {
     id: 'punjabi-dhol-nagada',
     slug: 'punjabi-dhol-nagada',
-    titleHref: '/punjabi-dhol-nagada-in-dehradun',
-    bookHref: '/punjabi-dhol-nagada-in-dehradun',
+    titleHref: '/services/punjabi-dhol-nagada',
     title: 'Punjabi Dhol & Nagada',
     category: 'Procession',
     imageKey: 'services.punjabi-dhol',
@@ -38,8 +37,7 @@ const services: ServiceItem[] = [
   {
     id: 'dj-on-wheels-in-dehradun',
     slug: 'dj-on-wheels-in-dehradun',
-    titleHref: '/dj-on-wheels-in-dehradun',
-    bookHref: '/dj-on-wheels-in-dehradun',
+    titleHref: '/services/dj-on-wheels-in-dehradun',
     title: 'DJ on Wheels in Dehradun',
     category: 'Music',
     imageKey: 'services.dj-on-wheels',
@@ -54,8 +52,7 @@ const services: ServiceItem[] = [
   {
     id: 'vintage-cars',
     slug: 'vintage-cars',
-    titleHref: '/vintage-car-for-wedding-in-dehradun',
-    bookHref: '/vintage-car-for-wedding-in-dehradun',
+    titleHref: '/services/vintage-cars',
     title: 'Vintage Cars',
     category: 'Procession',
     imageKey: 'services.vintage-cars',
@@ -70,6 +67,7 @@ const services: ServiceItem[] = [
   {
     id: 'royal-baggi-ghodi',
     slug: 'royal-baggi-ghodi',
+    titleHref: '/services/royal-baggi-ghodi',
     title: 'Royal Baggi & Ghodi',
     category: 'Procession',
     imageKey: 'services.royal-baggi-horses',
@@ -83,6 +81,7 @@ const services: ServiceItem[] = [
   {
     id: 'decorative-umbrella-lights',
     slug: 'decorative-umbrella-lights',
+    titleHref: '/services/decorative-umbrella-lights',
     title: 'Decorative Umbrella Lights',
     category: 'Lighting',
     imageKey: 'services.umbrella-lights',
@@ -97,6 +96,7 @@ const services: ServiceItem[] = [
   {
     id: 'special-effects',
     slug: 'special-effects',
+    titleHref: '/services/special-effects',
     title: 'Special Effects',
     category: 'Spectacle',
     imageKey: 'services.special-effects',
@@ -110,6 +110,7 @@ const services: ServiceItem[] = [
   {
     id: 'relationship-managers',
     slug: 'relationship-managers',
+    titleHref: '/services/relationship-managers',
     title: 'Relationship Managers',
     category: 'Service',
     imageKey: 'services.relationship-managers',
