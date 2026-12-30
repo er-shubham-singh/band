@@ -49,7 +49,15 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       'Premium wedding and event planning with elegant ceremonies, live music, Punjabi Dhol, DJ on Wheels, royal baggis, vintage cars, and unforgettable celebration design.',
     icons: {
-      icon: '/image.png',
+      icon: [
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+        { url: '/favicon-512x512.png', sizes: '512x512', type: 'image/png' },
+      ],
+      shortcut: ['/favicon.ico'],
+      apple: [
+        { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+      ],
     },
     openGraph: {
       type: 'website',

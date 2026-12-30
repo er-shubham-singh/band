@@ -6,7 +6,6 @@ import { FiCalendar, FiClock, FiTag, FiUser } from 'react-icons/fi'
 import BlogCard, { formatBlogDate } from '@/components/blog/BlogCard'
 import BookingPromoCard from '@/components/blog/BookingPromoCard'
 import SocialShareBar from '@/components/blog/SocialShareBar'
-import TableOfContents from '@/components/blog/TableOfContents'
 import {
   getSiteUrl,
   resolveMediaUrl,
@@ -291,117 +290,101 @@ export default async function BlogArticlePage({
         </div>
       </section>
 
-      {/* Body + Sidebar */}
+      {/* Body */}
       <section className="py-12 sm:py-16">
         <div className="section-frame">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] items-start">
-            {/* Main Column */}
-            <div className="space-y-8">
-              {post.featuredImage?.url && (
-                <figure className="overflow-hidden rounded-3xl bg-white p-2 border border-[#b8933f]/25 shadow-sm">
-                  <img
-                    src={featuredImageUrl}
-                    alt={post.featuredImage.alt || post.title}
-                    className="w-full max-h-[500px] object-cover rounded-2xl"
-                  />
-                  {post.featuredImage.caption && (
-                    <figcaption className="px-4 py-2.5 text-center text-xs text-[#5c3a2a] italic">
-                      {post.featuredImage.caption}
-                    </figcaption>
-                  )}
-                </figure>
-              )}
+          <div className="space-y-8">
+            {post.featuredImage?.url && (
+              <figure className="overflow-hidden rounded-3xl bg-white p-2 border border-[#b8933f]/25 shadow-sm">
+                <img
+                  src={featuredImageUrl}
+                  alt={post.featuredImage.alt || post.title}
+                  className="w-full max-h-[500px] object-cover rounded-2xl"
+                />
+                {post.featuredImage.caption && (
+                  <figcaption className="px-4 py-2.5 text-center text-xs text-[#5c3a2a] italic">
+                    {post.featuredImage.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
 
-              {/* Mobile TOC */}
-              {post.headings && post.headings.length > 0 && (
-                <div className="lg:hidden">
-                  <TableOfContents headings={post.headings} />
-                </div>
-              )}
+            {/* Sanitized Article HTML */}
+            <article
+              className="rounded-3xl bg-white p-6 sm:p-10 border border-[#b8933f]/20 shadow-sm prose-royal"
+              dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
+            />
 
-              {/* Sanitized Article HTML */}
-              <article
-                className="rounded-3xl bg-white p-6 sm:p-10 border border-[#b8933f]/20 shadow-sm prose-royal"
-                dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
-              />
-
-              {/* Tags */}
-              {post.tags && post.tags.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider mr-1"
-                    style={{ color: 'var(--maroon)' }}
-                  >
-                    <FiTag className="h-3.5 w-3.5" style={{ color: 'var(--gold)' }} />
-                    Tags:
-                  </span>
-                  {post.tags.map((tag) => (
-                    <Link
-                      key={tag._id}
-                      href={`/blog?tag=${encodeURIComponent(tag.slug)}`}
-                      className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#b8933f]/30 text-[#4a0e0e] hover:bg-[#fef2f2] transition"
-                    >
-                      #{tag.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
-
-              {/* Social Share */}
-              <SocialShareBar url={articleUrl} title={post.title} />
-
-              {/* Author Box */}
-              <div
-                className="rounded-2xl p-6 sm:p-7 bg-white flex flex-col sm:flex-row items-start sm:items-center gap-5"
-                style={{ border: '1px solid rgba(184,147,63,0.22)' }}
-              >
-                <div
-                  className="h-16 w-16 rounded-full overflow-hidden flex-shrink-0 border-2"
-                  style={{ borderColor: 'var(--gold)' }}
+            {/* Tags */}
+            {post.tags && post.tags.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider mr-1"
+                  style={{ color: 'var(--maroon)' }}
                 >
-                  <img
-                    src="/image.png"
-                    alt={post.authorName || 'Great Popular Band'}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div>
-                  <p className="section-label">Written By</p>
-                  <h3
-                    className="text-xl font-bold mt-0.5"
-                    style={{
-                      fontFamily: 'var(--font-playfair), Playfair Display, serif',
-                      color: 'var(--maroon)',
-                    }}
+                  <FiTag className="h-3.5 w-3.5" style={{ color: 'var(--gold)' }} />
+                  Tags:
+                </span>
+                {post.tags.map((tag) => (
+                  <Link
+                    key={tag._id}
+                    href={`/blog?tag=${encodeURIComponent(tag.slug)}`}
+                    className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#b8933f]/30 text-[#4a0e0e] hover:bg-[#fef2f2] transition"
                   >
-                    {post.authorName || 'Great Popular Band Editorial'}
-                  </h3>
-                  <p className="text-xs font-semibold mb-2" style={{ color: 'var(--gold)' }}>
-                    {post.authorRole || 'Royal Baraat Specialists'}
-                  </p>
-                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-mid)' }}>
-                    {post.authorBio ||
-                      'Serving royal Indian Baraats since 1990 with Punjabi Dhol, brass bands, DJ on Wheels, vintage cars, and heritage baggis.'}
-                  </p>
-                </div>
+                    #{tag.name}
+                  </Link>
+                ))}
               </div>
+            )}
 
-              {/* Booking & Enquiry CTA */}
-              <BookingPromoCard />
+            {/* Social Share */}
+            <SocialShareBar url={articleUrl} title={post.title} />
+
+            {/* Author Box */}
+            <div
+              className="rounded-2xl p-6 sm:p-7 bg-white flex flex-col sm:flex-row items-start sm:items-center gap-5"
+              style={{ border: '1px solid rgba(184,147,63,0.22)' }}
+            >
+              <div
+                className="h-16 w-16 rounded-full overflow-hidden flex-shrink-0 border-2"
+                style={{ borderColor: 'var(--gold)' }}
+              >
+                <img
+                  src="/image.png"
+                  alt={post.authorName || 'Great Popular Band'}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div>
+                <p className="section-label">Written By</p>
+                <h3
+                  className="text-xl font-bold mt-0.5"
+                  style={{
+                    fontFamily: 'var(--font-playfair), Playfair Display, serif',
+                    color: 'var(--maroon)',
+                  }}
+                >
+                  {post.authorName || 'Great Popular Band Editorial'}
+                </h3>
+                <p className="text-xs font-semibold mb-2" style={{ color: 'var(--gold)' }}>
+                  {post.authorRole || 'Royal Baraat Specialists'}
+                </p>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-mid)' }}>
+                  {post.authorBio ||
+                    'Serving royal Indian Baraats since 1990 with Punjabi Dhol, brass bands, DJ on Wheels, vintage cars, and heritage baggis.'}
+                </p>
+              </div>
             </div>
 
-            {/* Sticky Sidebar */}
-            <aside className="space-y-6 lg:sticky lg:top-24">
-              {post.headings && post.headings.length > 0 && (
-                <div className="hidden lg:block">
-                  <TableOfContents headings={post.headings} />
-                </div>
-              )}
+            {/* Booking & Enquiry CTA */}
+            <BookingPromoCard />
 
-              <div
-                className="rounded-2xl p-6 bg-white space-y-4"
-                style={{ border: '1px solid rgba(184,147,63,0.24)' }}
-              >
+            {/* Explore Services */}
+            <div
+              className="rounded-2xl p-6 sm:p-7 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5"
+              style={{ border: '1px solid rgba(184,147,63,0.24)' }}
+            >
+              <div className="space-y-1.5">
                 <p className="section-label">Explore Services</p>
                 <h3
                   className="text-xl font-bold"
@@ -415,16 +398,16 @@ export default async function BlogArticlePage({
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-mid)' }}>
                   Compare Spark, Thunder, Grand Fest band packages and DJ on Wheels setups.
                 </p>
-                <div className="flex flex-col gap-2.5 pt-1">
-                  <Link href="/packages" className="btn-gold text-center">
-                    View Wedding Packages
-                  </Link>
-                  <Link href="/contact" className="btn-outline text-center">
-                    Book Consultation
-                  </Link>
-                </div>
               </div>
-            </aside>
+              <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+                <Link href="/packages" className="btn-gold text-center whitespace-nowrap">
+                  View Wedding Packages
+                </Link>
+                <Link href="/contact" className="btn-outline text-center whitespace-nowrap">
+                  Book Consultation
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Related Articles */}

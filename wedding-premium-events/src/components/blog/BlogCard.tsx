@@ -21,22 +21,20 @@ export default function BlogCard({ post }: { post: BlogPost }) {
 
   return (
     <article className="card-royal group overflow-hidden flex flex-col h-full">
-      <Link href={`/blog/${post.slug}`} className="relative block overflow-hidden h-56">
+      <Link
+        href={`/blog/${post.slug}`}
+        className="relative block w-full overflow-hidden"
+        style={{ background: 'var(--gold-pale)' }}
+      >
         <img
           src={imageUrl}
           alt={imageAlt}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="block w-full h-auto object-contain"
           loading="lazy"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background: 'linear-gradient(0deg, rgba(74,14,14,0.55) 0%, transparent 55%)',
-          }}
         />
         {post.category && (
           <span
-            className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold"
+            className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold shadow-sm"
             style={{
               background: 'linear-gradient(135deg,#b8933f,#d4aa5a)',
               color: '#1a0a0a',

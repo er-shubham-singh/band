@@ -185,15 +185,16 @@ export default async function BlogPage({
               <div className="card-royal overflow-hidden grid lg:grid-cols-[1.1fr_1fr]">
                 <Link
                   href={`/blog/${featured.slug}`}
-                  className="relative block min-h-[280px] lg:min-h-[380px] overflow-hidden"
+                  className="relative flex items-center justify-center w-full overflow-hidden self-stretch"
+                  style={{ background: 'var(--gold-pale)' }}
                 >
                   <img
                     src={resolveMediaUrl(featured.featuredImage?.url)}
                     alt={featured.featuredImage?.alt || featured.title}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    className="block w-full h-auto object-contain"
                   />
                   <span
-                    className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider"
+                    className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-sm"
                     style={{
                       background: 'linear-gradient(135deg,#b8933f,#d4aa5a)',
                       color: '#1a0a0a',

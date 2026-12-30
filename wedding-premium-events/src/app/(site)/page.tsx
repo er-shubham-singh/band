@@ -2,6 +2,10 @@ import type { Metadata } from 'next'
 import HomeView from '@/components/site/HomeView'
 import { homeFaqs } from '@/data/faqs'
 import { getSiteUrl } from '@/lib/api'
+import {
+  getGoogleBusinessReviews,
+  toPublicGoogleReviewsPayload,
+} from '@/lib/googleReviews'
 import { fetchPublicWebsiteImages } from '@/lib/serverPublic'
 import { resolveWebsiteImage } from '@/lib/websiteImages'
 
@@ -63,8 +67,11 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default function HomePage() {
+export default async function HomePage() {
   const siteUrl = getSiteUrl()
+  const googleReviews = toPublicGoogleReviewsPayload(
+    await getGoogleBusinessReviews()
+  )
 
   const localBusinessSchema = {
     '@context': 'https://schema.org',
@@ -156,7 +163,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <HomeView />
+      <HomeView googleReviews={googleReviews} />
     </>
   )
 }

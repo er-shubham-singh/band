@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'cdn.corenexis.com' },
       { protocol: 'https', hostname: 'res.cloudinary.com' },
       { protocol: 'https', hostname: '**.supabase.co' },
+      { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
+      { protocol: 'https', hostname: '**.googleusercontent.com' },
       { protocol: 'https', hostname: 'www.greatpopularband.com' },
       { protocol: 'https', hostname: 'greatpopularband.com' },
       { protocol: 'http', hostname: 'localhost' },
