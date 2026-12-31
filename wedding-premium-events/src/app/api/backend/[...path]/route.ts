@@ -109,6 +109,8 @@ async function dispatch(
     }
     if (key === 'POST /admin/blogs') {
       const r = await handleCreateAdminBlog(request)
+      revalidateTag('public-blogs')
+      revalidatePath('/blog')
       return NextResponse.json(r.body, { status: r.status })
     }
     if (path.length === 3 && path[0] === 'admin' && path[1] === 'blogs') {
@@ -119,10 +121,14 @@ async function dispatch(
       }
       if (method === 'PUT') {
         const r = await handleUpdateAdminBlog(request, id)
+        revalidateTag('public-blogs')
+        revalidatePath('/blog')
         return NextResponse.json(r.body, { status: r.status })
       }
       if (method === 'DELETE') {
         const r = await handleDeleteAdminBlog(request, id)
+        revalidateTag('public-blogs')
+        revalidatePath('/blog')
         return NextResponse.json(r.body, { status: r.status })
       }
     }
@@ -131,10 +137,14 @@ async function dispatch(
       const action = path[3]
       if (method === 'PATCH' && action === 'status') {
         const r = await handleUpdateBlogStatus(request, id)
+        revalidateTag('public-blogs')
+        revalidatePath('/blog')
         return NextResponse.json(r.body, { status: r.status })
       }
       if (method === 'POST' && action === 'duplicate') {
         const r = await handleDuplicateBlog(request, id)
+        revalidateTag('public-blogs')
+        revalidatePath('/blog')
         return NextResponse.json(r.body, { status: r.status })
       }
     }
@@ -146,15 +156,21 @@ async function dispatch(
     }
     if (key === 'POST /admin/categories') {
       const r = await handleCreateCategory(request)
+      revalidateTag('public-blogs')
+      revalidatePath('/blog')
       return NextResponse.json(r.body, { status: r.status })
     }
     if (path.length === 3 && path[0] === 'admin' && path[1] === 'categories') {
       if (method === 'PUT') {
         const r = await handleUpdateCategory(request, path[2])
+        revalidateTag('public-blogs')
+        revalidatePath('/blog')
         return NextResponse.json(r.body, { status: r.status })
       }
       if (method === 'DELETE') {
         const r = await handleDeleteCategory(request, path[2])
+        revalidateTag('public-blogs')
+        revalidatePath('/blog')
         return NextResponse.json(r.body, { status: r.status })
       }
     }
@@ -165,15 +181,21 @@ async function dispatch(
     }
     if (key === 'POST /admin/tags') {
       const r = await handleCreateTag(request)
+      revalidateTag('public-blogs')
+      revalidatePath('/blog')
       return NextResponse.json(r.body, { status: r.status })
     }
     if (path.length === 3 && path[0] === 'admin' && path[1] === 'tags') {
       if (method === 'PUT') {
         const r = await handleUpdateTag(request, path[2])
+        revalidateTag('public-blogs')
+        revalidatePath('/blog')
         return NextResponse.json(r.body, { status: r.status })
       }
       if (method === 'DELETE') {
         const r = await handleDeleteTag(request, path[2])
+        revalidateTag('public-blogs')
+        revalidatePath('/blog')
         return NextResponse.json(r.body, { status: r.status })
       }
     }

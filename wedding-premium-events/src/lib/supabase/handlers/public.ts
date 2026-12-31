@@ -95,31 +95,71 @@ function isPostPubliclyLive(row: Record<string, unknown>, nowIso: string): boole
 
 export async function queryPublicBlogs(params: URLSearchParams) {
   const supabase = getOptionalServiceClient() || (await getPublicSupabaseClient())
-  const { settings } = await queryPublicSettings()
-  const { categories, categoriesMap, tagsMap } = await loadTaxonomyMaps(supabase)
 
   const page = Math.max(1, Number(params.get('page')) || 1)
-  const limit = Math.min(
-    24,
-    Math.max(1, Number(params.get('limit')) || settings.postsPerPage || 9)
-  )
+  const explicitLimit = Number(params.get('limit'))
   const q = params.get('q')?.trim().toLowerCase() || ''
   const categorySlug = params.get('category')?.trim() || ''
   const tagSlug = params.get('tag')?.trim() || ''
-
   const nowIso = new Date().toISOString()
-  const { data: rows, error } = await supabase
-    .from('blog_posts')
-    .select(
-      'id, title, slug, excerpt, featured_image, category_id, tag_ids, author_name, author_role, author_bio, status, published_at, scheduled_for, is_featured, reading_time_minutes, word_count, headings, seo, views_count, created_at, updated_at'
-    )
-    .or(`status.eq.published,and(status.eq.scheduled,scheduled_for.lte.${nowIso})`)
-    .order('published_at', { ascending: false, nullsFirst: false })
-    .order('created_at', { ascending: false })
 
-  if (error) handleSupabaseDbError(error)
+  const selectCols = [
+    'id',
+    'title',
+    'slug',
+    'excerpt',
+    'featured_image',
+    'category_id',
+    'author_name',
+    'status',
+    'published_at',
+    'scheduled_for',
+    'is_featured',
+    'reading_time_minutes',
+    'created_at',
+    ...(tagSlug ? ['tag_ids'] : []),
+    ...(q ? ['seo'] : []),
+  ].join(', ')
 
-  let mapped = (rows || [])
+  const [settingsRes, catRes, tagRes, postsRes] = await Promise.all([
+    queryPublicSettings(),
+    supabase
+      .from('categories')
+      .select('id, name, slug, description, seo_title, seo_description, cover_image, sort_order, updated_at')
+      .order('sort_order', { ascending: true })
+      .order('name', { ascending: true }),
+    tagSlug
+      ? supabase.from('tags').select('id, name, slug, description').order('name', { ascending: true })
+      : Promise.resolve({ data: [], error: null }),
+    supabase
+      .from('blog_posts')
+      .select(selectCols)
+      .or(`status.eq.published,and(status.eq.scheduled,scheduled_for.lte.${nowIso})`)
+      .order('published_at', { ascending: false, nullsFirst: false })
+      .order('created_at', { ascending: false }),
+  ])
+
+  if (catRes.error) handleSupabaseDbError(catRes.error)
+  if (tagRes.error) handleSupabaseDbError(tagRes.error)
+  if (postsRes.error) handleSupabaseDbError(postsRes.error)
+
+  const settings = settingsRes.settings
+  const limit = Math.min(
+    24,
+    Math.max(1, explicitLimit || settings.postsPerPage || 9)
+  )
+
+  const categories = (catRes.data || []).map((r) => mapCategoryRow(r))
+  const categoriesMap = new Map(categories.map((c) => [c._id, c]))
+  const tagsMap = new Map(
+    (tagRes.data || []).map((r) => {
+      const t = mapTagRow(r)
+      return [t._id, t] as const
+    })
+  )
+
+  const rawRows = (postsRes.data || []) as unknown as Array<Record<string, unknown>>
+  let mapped = rawRows
     .filter((r) => isPostPubliclyLive(r, nowIso))
     .map((r) => mapBlogRow(r, categoriesMap, tagsMap))
 

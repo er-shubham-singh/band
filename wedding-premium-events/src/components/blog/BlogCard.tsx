@@ -20,7 +20,13 @@ export function formatBlogDate(dateStr?: string | null) {
   })
 }
 
-export default function BlogCard({ post }: { post: BlogPost }) {
+export default function BlogCard({
+  post,
+  priority = false,
+}: {
+  post: BlogPost
+  priority?: boolean
+}) {
   const imageUrl = resolveMediaUrl(post.featuredImage?.url)
   const imageAlt = post.featuredImage?.alt || post.title
   const dims = resolveFallbackDimensions(imageUrl, 800, 600)
@@ -39,8 +45,10 @@ export default function BlogCard({ post }: { post: BlogPost }) {
           height={dims.height}
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           unoptimized={!isOptimizableImageSrc(imageUrl)}
+          priority={priority}
+          fetchPriority={priority ? 'high' : undefined}
+          loading={priority ? undefined : 'lazy'}
           className="block w-full h-auto object-contain"
-          loading="lazy"
         />
         {post.category && (
           <span

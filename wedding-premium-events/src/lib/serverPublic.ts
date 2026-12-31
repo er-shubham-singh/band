@@ -1,13 +1,21 @@
 import { cache } from 'react'
 import { unstable_cache } from 'next/cache'
 import { isBackendConfiguredForRuntime } from './api'
-import type { SiteSettings } from './api'
+import type { BlogPost, Category, PaginationInfo, SiteSettings } from './api'
 import type { WebsiteImageMap } from './websiteImages'
 
 const SUPABASE_QUERY_TIMEOUT_MS = 3500
 
+export interface BlogListingData {
+  posts: BlogPost[]
+  featuredPost: BlogPost | null
+  categories: Category[]
+  pagination: PaginationInfo
+}
+
 let lastKnownWebsiteImages: WebsiteImageMap = {}
 let lastKnownSettings: { settings: SiteSettings } | null = null
+let lastKnownBlogListing: BlogListingData | null = null
 
 function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
@@ -55,6 +63,53 @@ const getCachedWebsiteImages = unstable_cache(
   { revalidate: 300, tags: ['website-images'] }
 )
 
+const getCachedPublicBlogs = unstable_cache(
+  async (qs: string): Promise<BlogListingData> => {
+    const { queryPublicBlogs } = await import('@/lib/supabase/handlers/public')
+    return await withTimeout(
+      queryPublicBlogs(new URLSearchParams(qs)),
+      SUPABASE_QUERY_TIMEOUT_MS,
+      'queryPublicBlogs'
+    )
+  },
+  ['public-blog-listing'],
+  { revalidate: 120, tags: ['public-blogs', 'site-settings'] }
+)
+
+export const fetchCachedPublicBlogs = cache(
+  async (params: {
+    page?: number
+    q?: string
+    tag?: string
+  }): Promise<BlogListingData | null> => {
+    if (!isBackendConfiguredForRuntime()) {
+      return null
+    }
+    const sp = new URLSearchParams({
+      page: String(Math.max(1, params.page || 1)),
+    })
+    if (params.q) sp.set('q', params.q)
+    if (params.tag) sp.set('tag', params.tag)
+
+    const isDefaultFirstPage =
+      (params.page || 1) === 1 && !params.q && !params.tag
+
+    try {
+      const data = await getCachedPublicBlogs(sp.toString())
+      if (isDefaultFirstPage && data) {
+        lastKnownBlogListing = data
+      }
+      return data
+    } catch (error) {
+      console.error(
+        '[fetchCachedPublicBlogs] Failed:',
+        error instanceof Error ? error.message : error
+      )
+      return isDefaultFirstPage ? lastKnownBlogListing : null
+    }
+  }
+)
+
 export const fetchCachedPublicSettings = cache(
   async (): Promise<{ settings: SiteSettings } | null> => {
     if (!isBackendConfiguredForRuntime()) {
@@ -95,17 +150,18 @@ export async function serverFetchPublic<T>(
       return { success: true, data: { images } as T }
     }
 
+    if (pathOnly === '/public/blogs') {
+      const sp = new URLSearchParams(qs)
+      const data = await fetchCachedPublicBlogs({
+        page: Math.max(1, Number(sp.get('page')) || 1),
+        q: sp.get('q')?.trim() || '',
+        tag: sp.get('tag')?.trim() || '',
+      })
+      return data ? { success: true, data: data as T } : { success: false, data: null }
+    }
     const pub = await import('@/lib/supabase/handlers/public')
     const sp = new URLSearchParams(qs)
 
-    if (pathOnly === '/public/blogs') {
-      const data = await withTimeout(
-        pub.queryPublicBlogs(sp),
-        SUPABASE_QUERY_TIMEOUT_MS,
-        'queryPublicBlogs'
-      )
-      return { success: true, data: data as T }
-    }
     if (pathOnly.startsWith('/public/blogs/')) {
       const slug = decodeURIComponent(pathOnly.replace('/public/blogs/', ''))
       const data = await withTimeout(

@@ -6,12 +6,10 @@ import { m } from 'framer-motion'
 import Hero from '@/components/site/Hero'
 import ServiceCard from '@/components/site/ServiceCard'
 import GallerySlider from '@/components/site/GallerySlider'
-import GoogleReviewsSection from '@/components/site/GoogleReviewsSection'
 import TestimonialCard from '@/components/site/TestimonialCard'
 import FAQSection from '@/components/site/FAQSection'
 import CTASection from '@/components/site/CTASection'
 import ManagedImage from '@/components/site/ManagedImage'
-import type { PublicGoogleReviewsPayload } from '@/lib/googleReviewsTypes'
 import services from '@/data/services'
 import galleryItems from '@/data/gallery'
 import testimonials from '@/data/testimonials'
@@ -21,11 +19,7 @@ const fadeInUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.65 } },
 }
 
-export default function HomeView({
-  googleReviews,
-}: {
-  googleReviews?: PublicGoogleReviewsPayload | null
-}) {
+export default function HomeView() {
   return (
     <div className="w-full">
       <Hero />
@@ -265,8 +259,6 @@ export default function HomeView({
           </div>
         </div>
       </section>
-
-      <GoogleReviewsSection initialData={googleReviews} />
 
       {/* Testimonials */}
       <section className="w-full py-16 sm:py-24" style={{ background: 'var(--ivory-dark)' }}>
