@@ -66,6 +66,7 @@ export default function GallerySlider({ items }: { items: GalleryItem[] }) {
                 loading="lazy"
                 width={600}
                 height={400}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="w-full h-60 sm:h-56 object-cover transition-transform duration-500 group-hover:scale-105"
               />
               {item.caption && (

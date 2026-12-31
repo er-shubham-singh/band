@@ -1,8 +1,13 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  compress: true,
+  poweredByHeader: false,
   images: {
-    unoptimized: true,
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 2678400,
+    deviceSizes: [384, 640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [32, 48, 64, 96, 128, 256, 384],
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.corenexis.com' },
       { protocol: 'https', hostname: 'res.cloudinary.com' },
@@ -13,6 +18,40 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'greatpopularband.com' },
       { protocol: 'http', hostname: 'localhost' },
     ],
+  },
+  experimental: {
+    optimizePackageImports: ['react-icons', 'lucide-react', 'framer-motion'],
+  },
+  async headers() {
+    return [
+      {
+        source: '/band/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/video/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=2592000, stale-while-revalidate=86400',
+          },
+        ],
+      },
+      {
+        source: '/:icon(favicon\\.ico|favicon-48x48\\.png|favicon-512x512\\.png|apple-touch-icon\\.png)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=604800, stale-while-revalidate=86400',
+          },
+        ],
+      },
+    ]
   },
   async redirects() {
     return [

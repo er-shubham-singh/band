@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { HttpError } from '@/lib/contentProcessor'
 import { requireAdminContext } from '@/lib/supabase/dataClient'
 
@@ -7,6 +7,7 @@ export async function POST(request: NextRequest) {
   try {
     await requireAdminContext(request)
 
+    revalidateTag('website-images')
     revalidatePath('/', 'layout')
     revalidatePath('/')
     revalidatePath('/about')

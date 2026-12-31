@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { FiPhone, FiMail, FiMapPin, FiSend } from 'react-icons/fi'
 import { RiWhatsappLine } from 'react-icons/ri'
 import services from '@/data/services'
@@ -259,11 +259,7 @@ export default function ContactView() {
         style={{ background: 'linear-gradient(135deg,#9b1c1c,#4a0e0e)' }}
       >
         <div className="section-frame text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
+          <div>
             <span className="section-label" style={{ color: 'rgba(245,232,200,0.7)' }}>
               Get In Touch
             </span>
@@ -283,14 +279,14 @@ export default function ContactView() {
             >
               Let&apos;s discuss your wedding vision. Our team responds within 24 hours.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <section className="py-16 sm:py-24" style={{ background: 'var(--ivory)' }}>
         <div className="section-frame grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           {/* Info */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -379,10 +375,10 @@ export default function ContactView() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Form */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -397,7 +393,7 @@ export default function ContactView() {
             >
               <ContactFormCard />
             </Suspense>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </div>

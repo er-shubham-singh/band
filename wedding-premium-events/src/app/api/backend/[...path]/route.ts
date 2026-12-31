@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { HttpError } from '@/lib/contentProcessor'
 import {
   handleAuthBootstrap,
@@ -204,6 +205,9 @@ async function dispatch(
     }
     if (key === 'PUT /admin/settings') {
       const r = await handleUpdateAdminSettings(request)
+      revalidateTag('site-settings')
+      revalidatePath('/blog')
+      revalidatePath('/robots.txt')
       return NextResponse.json(r.body, { status: r.status })
     }
 
@@ -238,6 +242,8 @@ async function dispatch(
       }
       if (method === 'POST' && action === 'publish') {
         const r = await handlePublishWebsiteImage(request, id)
+        revalidateTag('website-images')
+        revalidatePath('/', 'layout')
         return NextResponse.json(r.body, { status: r.status })
       }
       if (method === 'POST' && action === 'cancel') {
@@ -246,6 +252,8 @@ async function dispatch(
       }
       if (method === 'POST' && action === 'restore') {
         const r = await handleRestoreWebsiteImage(request, id)
+        revalidateTag('website-images')
+        revalidatePath('/', 'layout')
         return NextResponse.json(r.body, { status: r.status })
       }
     }

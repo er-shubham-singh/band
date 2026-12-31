@@ -1,8 +1,13 @@
 import React from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { FiCalendar, FiClock, FiArrowRight } from 'react-icons/fi'
 import type { BlogPost } from '@/lib/api'
 import { resolveMediaUrl } from '@/lib/api'
+import {
+  isOptimizableImageSrc,
+  resolveFallbackDimensions,
+} from '@/lib/bandImageDimensions'
 
 export function formatBlogDate(dateStr?: string | null) {
   if (!dateStr) return 'Recent'
@@ -18,6 +23,7 @@ export function formatBlogDate(dateStr?: string | null) {
 export default function BlogCard({ post }: { post: BlogPost }) {
   const imageUrl = resolveMediaUrl(post.featuredImage?.url)
   const imageAlt = post.featuredImage?.alt || post.title
+  const dims = resolveFallbackDimensions(imageUrl, 800, 600)
 
   return (
     <article className="card-royal group overflow-hidden flex flex-col h-full">
@@ -26,9 +32,13 @@ export default function BlogCard({ post }: { post: BlogPost }) {
         className="relative block w-full overflow-hidden"
         style={{ background: 'var(--gold-pale)' }}
       >
-        <img
+        <Image
           src={imageUrl}
           alt={imageAlt}
+          width={dims.width}
+          height={dims.height}
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          unoptimized={!isOptimizableImageSrc(imageUrl)}
           className="block w-full h-auto object-contain"
           loading="lazy"
         />

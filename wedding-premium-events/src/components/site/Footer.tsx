@@ -53,6 +53,7 @@ export default function Footer() {
                   loading="lazy"
                   width={48}
                   height={48}
+                  sizes="48px"
                   className="w-full h-full object-cover rounded-full"
                 />
               </div>

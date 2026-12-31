@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import CTASection from '@/components/site/CTASection'
 
 interface PackageData {
@@ -182,7 +182,7 @@ function PackageCard({ pkg, i }: { pkg: PackageData; i: number }) {
   const [showAddOns, setShowAddOns] = useState(false)
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -317,13 +317,13 @@ function PackageCard({ pkg, i }: { pkg: PackageData; i: number }) {
           ))}
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
 function SectionHeading({ label, title }: { label: string; title: string }) {
   return (
-    <motion.div
+    <m.div
       className="text-center mb-12"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -344,7 +344,7 @@ function SectionHeading({ label, title }: { label: string; title: string }) {
         className="h-0.5 w-24 mx-auto mt-5"
         style={{ background: 'rgba(184,147,63,0.5)' }}
       />
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -356,11 +356,7 @@ export default function PackagesView() {
         style={{ background: 'linear-gradient(135deg,#9b1c1c,#4a0e0e)' }}
       >
         <div className="section-frame relative text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
+          <div>
             <span className="section-label" style={{ color: 'rgba(245,232,200,0.7)' }}>
               Choose Your Package
             </span>
@@ -381,7 +377,7 @@ export default function PackagesView() {
               From intimate celebrations to extravagant royal processions, we offer customized
               packages designed to match every wedding style and budget.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 

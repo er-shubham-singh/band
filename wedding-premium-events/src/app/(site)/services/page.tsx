@@ -5,6 +5,8 @@ import { getSiteUrl } from '@/lib/api'
 import { fetchPublicWebsiteImages } from '@/lib/serverPublic'
 import { resolveWebsiteImage } from '@/lib/websiteImages'
 
+export const revalidate = 300
+
 const SERVICES_TITLE = 'Wedding Band, DJ on Wheels & Baraat Services in Dehradun'
 const SERVICES_DESCRIPTION =
   'Explore wedding band, Punjabi Dhol, DJ on Wheels in Dehradun, vintage cars, baggi, umbrella lights, special effects and event coordinators. Get a free quote today!'

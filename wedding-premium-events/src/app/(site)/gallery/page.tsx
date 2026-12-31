@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import GalleryView from '@/components/site/GalleryView'
 
+export const revalidate = 300
+
 export const metadata: Metadata = {
   title: 'Celebration Gallery',
   description:

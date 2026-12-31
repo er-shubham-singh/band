@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import CTASection from '@/components/site/CTASection'
 import ManagedImage from '@/components/site/ManagedImage'
 import { useWebsiteImages } from '@/components/site/WebsiteImagesContext'
@@ -9,7 +9,7 @@ import { resolveWebsiteImage } from '@/lib/websiteImages'
 import galleryItems, { videoItems } from '@/data/gallery'
 
 const ITEMS_PER_PAGE = 12
-const MotionDiv = motion.div
+const MotionDiv = m.div
 
 export default function GalleryView() {
   const websiteImages = useWebsiteImages()
@@ -63,11 +63,7 @@ export default function GalleryView() {
         style={{ background: 'linear-gradient(135deg,#9b1c1c,#4a0e0e)' }}
       >
         <div className="section-frame text-center">
-          <MotionDiv
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
+          <div>
             <span className="section-label" style={{ color: 'rgba(245,232,200,0.7)' }}>
               Memories
             </span>
@@ -88,7 +84,7 @@ export default function GalleryView() {
               Moments we&apos;ve had the privilege of being part of - from grand Baraats to
               intimate ceremonies.
             </p>
-          </MotionDiv>
+          </div>
         </div>
       </section>
 
@@ -137,6 +133,7 @@ export default function GalleryView() {
                         item.title ||
                         `Gallery ${(currentPage - 1) * ITEMS_PER_PAGE + i + 1}`
                       }
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="w-full h-auto block transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -239,6 +236,9 @@ export default function GalleryView() {
                     imageKey={video.posterKey}
                     fallbackSrc={video.poster}
                     fallbackAlt={video.title}
+                    width={600}
+                    height={400}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />

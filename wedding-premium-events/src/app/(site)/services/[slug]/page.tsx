@@ -24,6 +24,8 @@ import { getSiteUrl } from '@/lib/api'
 import { fetchPublicWebsiteImages } from '@/lib/serverPublic'
 import { resolveWebsiteImage } from '@/lib/websiteImages'
 
+export const revalidate = 300
+
 interface EnhancedServiceSeoConfig {
   canonicalPath: string
   seoTitle: string

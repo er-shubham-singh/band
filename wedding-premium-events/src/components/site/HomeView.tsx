@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import Hero from '@/components/site/Hero'
 import ServiceCard from '@/components/site/ServiceCard'
 import GallerySlider from '@/components/site/GallerySlider'
@@ -33,7 +33,7 @@ export default function HomeView({
       {/* Services */}
       <section className="w-full py-16 sm:py-24" style={{ background: 'var(--ivory)' }}>
         <div className="section-frame">
-          <motion.div
+          <m.div
             className="text-center mb-14"
             initial="hidden"
             whileInView="visible"
@@ -65,10 +65,10 @@ export default function HomeView({
               , vintage cars, royal baggis and umbrella lights for grand processions. Every
               service is designed to keep your baraat lively, grand and memorable.
             </p>
-          </motion.div>
+          </m.div>
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {services.slice(0, 6).map((service, i) => (
-              <motion.div
+              <m.div
                 key={service.title}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -76,7 +76,7 @@ export default function HomeView({
                 transition={{ duration: 0.55, delay: i * 0.07 }}
               >
                 <ServiceCard service={service} />
-              </motion.div>
+              </m.div>
             ))}
           </div>
           <div className="mt-12 text-center">
@@ -91,7 +91,7 @@ export default function HomeView({
       <section className="w-full py-16 sm:py-24" style={{ background: 'var(--ivory-dark)' }}>
         <div className="section-frame">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <motion.div
+            <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -180,9 +180,9 @@ export default function HomeView({
               <Link href="/about" className="btn-gold mt-8 w-fit">
                 Discover Our Story →
               </Link>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -204,6 +204,7 @@ export default function HomeView({
                   loading="lazy"
                   width={900}
                   height={675}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -229,7 +230,7 @@ export default function HomeView({
                   Excellence
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -237,7 +238,7 @@ export default function HomeView({
       {/* Gallery Preview */}
       <section className="w-full py-16 sm:py-24" style={{ background: 'var(--ivory)' }}>
         <div className="section-frame">
-          <motion.div
+          <m.div
             className="text-center mb-12"
             initial="hidden"
             whileInView="visible"
@@ -255,7 +256,7 @@ export default function HomeView({
               Memories From Our Wedding Celebrations
             </h2>
             <div className="gold-divider w-24 mx-auto mt-5" />
-          </motion.div>
+          </m.div>
           <GallerySlider items={galleryItems.slice(0, 6)} />
           <div className="mt-10 text-center">
             <Link href="/gallery" className="btn-outline">
@@ -270,7 +271,7 @@ export default function HomeView({
       {/* Testimonials */}
       <section className="w-full py-16 sm:py-24" style={{ background: 'var(--ivory-dark)' }}>
         <div className="section-frame">
-          <motion.div
+          <m.div
             className="text-center mb-12"
             initial="hidden"
             whileInView="visible"
@@ -288,10 +289,10 @@ export default function HomeView({
               Families Who Trusted Us
             </h2>
             <div className="gold-divider w-24 mx-auto mt-5" />
-          </motion.div>
+          </m.div>
           <div className="grid gap-6 lg:grid-cols-3">
             {testimonials.slice(0, 3).map((item, i) => (
-              <motion.div
+              <m.div
                 key={`${item.location}-${i}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -299,7 +300,7 @@ export default function HomeView({
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
                 <TestimonialCard testimonial={item} />
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>

@@ -9,6 +9,8 @@ import {
 import { fetchPublicWebsiteImages } from '@/lib/serverPublic'
 import { resolveWebsiteImage } from '@/lib/websiteImages'
 
+export const revalidate = 300
+
 const HOME_TITLE = 'Wedding Band in Dehradun | DJ on Wheels | Great Popular Band'
 const HOME_DESCRIPTION =
   'Looking for the best wedding band in Dehradun? Great Popular Band offers Dhol, DJ on Wheels in Dehradun, vintage cars and baraat setups. 35+ years. Call now!'

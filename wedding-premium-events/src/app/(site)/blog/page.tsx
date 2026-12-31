@@ -1,6 +1,7 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { FiArrowRight, FiCalendar, FiClock } from 'react-icons/fi'
 import BlogCard, { formatBlogDate } from '@/components/blog/BlogCard'
 import BlogSearchAndFilter from '@/components/blog/BlogSearchAndFilter'
@@ -14,6 +15,7 @@ import {
   type PaginationInfo,
   type SiteSettings,
 } from '@/lib/api'
+import { isOptimizableImageSrc } from '@/lib/bandImageDimensions'
 import { serverFetchPublic } from '@/lib/serverPublic'
 
 export const dynamic = 'force-dynamic'
@@ -188,9 +190,14 @@ export default async function BlogPage({
                   className="relative flex items-center justify-center w-full overflow-hidden self-stretch"
                   style={{ background: 'var(--gold-pale)' }}
                 >
-                  <img
+                  <Image
                     src={resolveMediaUrl(featured.featuredImage?.url)}
                     alt={featured.featuredImage?.alt || featured.title}
+                    width={960}
+                    height={640}
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    priority
+                    unoptimized={!isOptimizableImageSrc(resolveMediaUrl(featured.featuredImage?.url))}
                     className="block w-full h-auto object-contain"
                   />
                   <span

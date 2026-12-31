@@ -23,7 +23,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 30)
-    window.addEventListener('scroll', fn)
+    window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
@@ -59,6 +59,10 @@ export default function Navbar() {
                 imageKey="global.navbar.logo"
                 fallbackSrc="/image.png"
                 fallbackAlt="Great Popular Band logo"
+                width={48}
+                height={48}
+                sizes="48px"
+                priority
                 className="h-full w-full object-cover"
               />
             </div>

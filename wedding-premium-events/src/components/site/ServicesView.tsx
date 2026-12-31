@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import ServiceCard from '@/components/site/ServiceCard'
 import CTASection from '@/components/site/CTASection'
 import services from '@/data/services'
@@ -16,11 +16,7 @@ export default function ServicesView() {
         }}
       >
         <div className="section-frame relative text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
+          <div>
             <span className="section-label" style={{ color: 'rgba(245,232,200,0.75)' }}>
               WHAT WE OFFER
             </span>
@@ -41,7 +37,7 @@ export default function ServicesView() {
               Every service is crafted to make your celebration extraordinary, from the first
               dhol beat to the final farewell.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -50,7 +46,7 @@ export default function ServicesView() {
           <h2 className="sr-only">Wedding Entertainment Services</h2>
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {services.map((service, i) => (
-              <motion.div
+              <m.div
                 key={service.slug}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -58,7 +54,7 @@ export default function ServicesView() {
                 transition={{ delay: i * 0.06 }}
               >
                 <ServiceCard service={service} showExploreMore />
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>

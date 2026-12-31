@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import PackagesView from '@/components/site/PackagesView'
 
+export const revalidate = 300
+
 export const metadata: Metadata = {
   title: 'Wedding Packages',
   description:

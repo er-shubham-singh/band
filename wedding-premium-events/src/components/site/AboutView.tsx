@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import CTASection from '@/components/site/CTASection'
 import ManagedImage from '@/components/site/ManagedImage'
 
@@ -38,7 +38,7 @@ export default function AboutView() {
           </svg>
         </div>
         <div className="section-frame relative text-center">
-          <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
+          <div>
             <span className="section-label" style={{ color: 'rgba(245,232,200,0.75)' }}>
               ABOUT US
             </span>
@@ -61,14 +61,14 @@ export default function AboutView() {
               modern wedding processions, we have served thousands of families with
               exceptional music, premium services and unforgettable experiences.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Who We Are */}
       <section className="py-16 sm:py-24" style={{ background: 'var(--ivory)' }}>
         <div className="section-frame grid gap-14 lg:grid-cols-2 lg:items-center">
-          <motion.div
+          <m.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -104,8 +104,8 @@ export default function AboutView() {
               Haridwar, Roorkee and Mussoorie. Whether it is a traditional baraat or a
               modern procession, we make every wedding a memorable celebration.
             </p>
-          </motion.div>
-          <motion.div
+          </m.div>
+          <m.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -126,10 +126,11 @@ export default function AboutView() {
                 loading="lazy"
                 width={900}
                 height={675}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="w-full h-full object-cover"
               />
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

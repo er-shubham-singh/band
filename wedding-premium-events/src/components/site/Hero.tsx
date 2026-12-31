@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
 import { FiArrowRight, FiPhone } from 'react-icons/fi'
 import ManagedImage from './ManagedImage'
 
@@ -71,7 +70,7 @@ const sliderItems: HeroSlideItem[] = [
 export default function Hero() {
   const [activeSlide, setActiveSlide] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [slideProgress, setSlideProgress] = useState(0)
+  const [mountedSlides, setMountedSlides] = useState<number[]>([0])
 
   useEffect(() => {
     if (paused) return
@@ -82,18 +81,15 @@ export default function Hero() {
   }, [paused])
 
   useEffect(() => {
-    if (paused) return
-    let rafId: number
-    const start = performance.now()
-    const tick = (now: number) => {
-      const elapsed = now - start
-      const progress = Math.min(100, (elapsed / 4500) * 100)
-      setSlideProgress(progress)
-      if (progress < 100) rafId = requestAnimationFrame(tick)
-    }
-    rafId = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(rafId)
-  }, [activeSlide, paused])
+    const nextIdx = (activeSlide + 1) % sliderItems.length
+    setMountedSlides((prev) => {
+      if (prev.includes(activeSlide) && prev.includes(nextIdx)) return prev
+      const set = new Set(prev)
+      set.add(activeSlide)
+      set.add(nextIdx)
+      return Array.from(set)
+    })
+  }, [activeSlide])
 
   return (
     <section
@@ -113,6 +109,8 @@ export default function Hero() {
           margin: '0 0 18px',
         }
 
+        const shouldMountImage = index === 0 || mountedSlides.includes(index)
+
         return (
           <div
             key={item.heading}
@@ -130,16 +128,20 @@ export default function Hero() {
                 transform: activeSlide === index ? 'scale(1)' : 'scale(1.06)',
               }}
             >
-              <ManagedImage
-                imageKey={item.imageKey}
-                fallbackSrc={item.image}
-                fallbackAlt={item.alt}
-                loading={index === 0 ? 'eager' : 'lazy'}
-                fetchPriority={index === 0 ? 'high' : 'auto'}
-                width={1600}
-                height={900}
-                className="w-full h-full object-cover"
-              />
+              {shouldMountImage && (
+                <ManagedImage
+                  imageKey={item.imageKey}
+                  fallbackSrc={item.image}
+                  fallbackAlt={item.alt}
+                  priority={index === 0}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
+                  sizes="100vw"
+                  width={1600}
+                  height={900}
+                  className="w-full h-full object-cover"
+                />
+              )}
             </div>
             <div
               className="absolute inset-0"
@@ -156,7 +158,10 @@ export default function Hero() {
                 maxWidth: 680,
                 opacity: activeSlide === index ? 1 : 0,
                 transform: activeSlide === index ? 'translateY(0)' : 'translateY(18px)',
-                transition: 'opacity 0.85s ease 0.2s, transform 0.85s ease 0.2s',
+                transition:
+                  index === 0 && activeSlide === 0
+                    ? 'none'
+                    : 'opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s',
               }}
             >
               {item.isPrimaryH1 ? (
@@ -233,10 +238,10 @@ export default function Hero() {
                         width: 16,
                         borderRadius: '50%',
                         background: isActive
-                          ? `conic-gradient(#b8933f ${slideProgress}%, rgba(255,255,255,0.25) ${slideProgress}% 100%)`
+                          ? 'rgba(184,147,63,0.9)'
                           : 'rgba(255,255,255,0.2)',
                         border: isActive
-                          ? '1px solid rgba(255,255,255,0.95)'
+                          ? '1.5px solid rgba(255,255,255,0.95)'
                           : '1px solid rgba(255,255,255,0.3)',
                         padding: 0,
                         cursor: 'pointer',
@@ -302,10 +307,8 @@ export default function Hero() {
       </div>
 
       {/* Floating rating badge */}
-      <motion.div
-        animate={{ y: [0, -8, 0] }}
-        transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
-        className="absolute top-4 right-4 sm:top-6 sm:right-[5%] px-3.5 py-2 sm:px-4 sm:py-3"
+      <div
+        className="hero-badge-float absolute top-4 right-4 sm:top-6 sm:right-[5%] px-3.5 py-2 sm:px-4 sm:py-3"
         style={{
           zIndex: 10,
           background: 'linear-gradient(135deg, #b8933f, #d4aa5a)',
@@ -332,7 +335,7 @@ export default function Hero() {
         >
           Google Rating
         </p>
-      </motion.div>
+      </div>
     </section>
   )
 }

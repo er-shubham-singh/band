@@ -4,6 +4,8 @@ import { getSiteUrl } from '@/lib/api'
 import { fetchPublicWebsiteImages } from '@/lib/serverPublic'
 import { resolveWebsiteImage } from '@/lib/websiteImages'
 
+export const revalidate = 300
+
 const ABOUT_TITLE = 'About Great Popular Band | Wedding Band in Dehradun Since 1990'
 const ABOUT_DESCRIPTION =
   'Great Popular Band is a trusted wedding band in Dehradun since 1990. Dhol, DJ on Wheels, vintage cars and baraat setups for 5000+ weddings. Know our story.'

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import ContactView from '@/components/site/ContactView'
 
+export const revalidate = 300
+
 export const metadata: Metadata = {
   title: 'Contact & Booking Inquiry',
   description:

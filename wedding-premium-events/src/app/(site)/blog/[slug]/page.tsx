@@ -1,6 +1,7 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { FiCalendar, FiClock, FiTag, FiUser } from 'react-icons/fi'
 import BlogCard, { formatBlogDate } from '@/components/blog/BlogCard'
@@ -12,6 +13,7 @@ import {
   type BlogPost,
   type SiteSettings,
 } from '@/lib/api'
+import { isOptimizableImageSrc } from '@/lib/bandImageDimensions'
 import { serverFetchPublic } from '@/lib/serverPublic'
 import { sanitizeBlogHtml } from '@/lib/sanitize'
 
@@ -296,9 +298,14 @@ export default async function BlogArticlePage({
           <div className="space-y-8">
             {post.featuredImage?.url && (
               <figure className="overflow-hidden rounded-3xl bg-white p-2 border border-[#b8933f]/25 shadow-sm">
-                <img
+                <Image
                   src={featuredImageUrl}
                   alt={post.featuredImage.alt || post.title}
+                  width={1200}
+                  height={750}
+                  sizes="(max-width: 1280px) 100vw, 1200px"
+                  priority
+                  unoptimized={!isOptimizableImageSrc(featuredImageUrl)}
                   className="w-full max-h-[500px] object-cover rounded-2xl"
                 />
                 {post.featuredImage.caption && (
@@ -349,9 +356,12 @@ export default async function BlogArticlePage({
                 className="h-16 w-16 rounded-full overflow-hidden flex-shrink-0 border-2"
                 style={{ borderColor: 'var(--gold)' }}
               >
-                <img
+                <Image
                   src="/image.png"
                   alt={post.authorName || 'Great Popular Band'}
+                  width={64}
+                  height={64}
+                  sizes="64px"
                   className="h-full w-full object-cover"
                 />
               </div>
