@@ -28,6 +28,10 @@ interface BlogIndexData {
   pagination: PaginationInfo
 }
 
+const BLOG_TITLE = 'Blog | Wedding Band in Dehradun & DJ on Wheels Guides'
+const BLOG_DESCRIPTION =
+  'Read baraat tips & guides from the best wedding band in Dehradun. Explore DJ on Wheels in Dehradun ideas, dhol traditions & vintage car entries. Plan now!'
+
 export async function generateMetadata({
   searchParams,
 }: {
@@ -40,16 +44,17 @@ export async function generateMetadata({
 
   const page = Number(sp.page) || 1
   const q = sp.q?.trim()
-  const baseTitle =
-    settings?.defaultMetaTitle ||
-    'Great Popular Band Blog | Royal Wedding Baraat & Event Guides'
-  const title = page > 1 ? `${baseTitle} - Page ${page}` : baseTitle
-  const description =
-    settings?.defaultMetaDescription ||
-    'Wedding Baraat tips, Punjabi Dhol traditions, DJ on Wheels inspiration, and royal procession guides by Great Popular Band.'
+  const title = page > 1 ? `${BLOG_TITLE} - Page ${page}` : BLOG_TITLE
+  const description = BLOG_DESCRIPTION
+  const ogImageUrl = resolveMediaUrl(settings?.defaultOgImage)
+  const absoluteOgUrl = ogImageUrl.startsWith('http')
+    ? ogImageUrl
+    : `${siteUrl}${ogImageUrl}`
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
     keywords: settings?.defaultKeywords || [
       'wedding baraat blog',
@@ -68,12 +73,14 @@ export async function generateMetadata({
         },
     openGraph: {
       type: 'website',
+      siteName: 'Great Popular Band',
+      locale: 'en_IN',
       title,
       description,
       url: `${siteUrl}/blog`,
       images: [
         {
-          url: resolveMediaUrl(settings?.defaultOgImage),
+          url: absoluteOgUrl,
           alt: 'Great Popular Band Wedding Journal',
         },
       ],
@@ -82,7 +89,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [resolveMediaUrl(settings?.defaultOgImage)],
+      images: [absoluteOgUrl],
     },
   }
 }

@@ -44,9 +44,9 @@ interface EnhancedServiceSeoConfig {
 const ENHANCED_SERVICE_SEO: Record<string, EnhancedServiceSeoConfig> = {
   'punjabi-dhol-nagada': {
     canonicalPath: '/services/punjabi-dhol-nagada',
-    seoTitle: 'Punjabi Dhol & Nagada in Dehradun | Wedding Baraat Dhol',
+    seoTitle: 'Punjabi Dhol & Nagada in Dehradun | Best Wedding Band',
     seoDescription:
-      'Book Punjabi Dhol and Nagada players in Dehradun for your baraat. Great Popular Band: 35+ years, 5000+ weddings. Custom packages. Call or WhatsApp now.',
+      'Book Punjabi Dhol & Nagada in Dehradun for high-energy baraat beats. Pair with our top wedding band in Dehradun for nonstop dancing. Call Great Popular Band!',
     keywords: [
       'Punjabi dhol in Dehradun',
       'dhol and nagada in Dehradun',
@@ -67,9 +67,9 @@ const ENHANCED_SERVICE_SEO: Record<string, EnhancedServiceSeoConfig> = {
   },
   'dj-on-wheels-in-dehradun': {
     canonicalPath: '/services/dj-on-wheels-in-dehradun',
-    seoTitle: 'DJ on Wheels in Dehradun | Wedding Baraat DJ Setup',
+    seoTitle: 'DJ on Wheels in Dehradun | Mobile Baraat DJ & Lighting',
     seoDescription:
-      'Book DJ on Wheels in Dehradun for your wedding baraat. Premium sound, lights and effects. Great Popular Band: 35+ years, 5000+ weddings. Get a free quote.',
+      'Get the best DJ on Wheels in Dehradun for your wedding baraat. Mobile DJ setup with booming sound, lights & live mixes by Great Popular Band. Book your date!',
     keywords: [
       'DJ on Wheels in Dehradun',
       'wedding DJ on Wheels in Dehradun',
@@ -90,9 +90,9 @@ const ENHANCED_SERVICE_SEO: Record<string, EnhancedServiceSeoConfig> = {
   },
   'vintage-cars': {
     canonicalPath: '/services/vintage-cars',
-    seoTitle: 'Vintage Car for Wedding in Dehradun | Groom Entry Car',
+    seoTitle: 'Vintage Cars in Dehradun | Groom Entry & Wedding Band',
     seoDescription:
-      'Book a decorated vintage car for your wedding in Dehradun. Classic styling, floral decor and a royal groom entry. Great Popular Band, 35+ years. Get a quote.',
+      'Rent decorated vintage cars in Dehradun for a royal groom entry. Combine luxury arrivals with our wedding band in Dehradun & DJ on Wheels. Enquire today!',
     keywords: [
       'vintage car for wedding in Dehradun',
       'vintage car on rent for wedding in Dehradun',
@@ -113,9 +113,9 @@ const ENHANCED_SERVICE_SEO: Record<string, EnhancedServiceSeoConfig> = {
   },
   'royal-baggi-ghodi': {
     canonicalPath: '/services/royal-baggi-ghodi',
-    seoTitle: 'Royal Baggi & Ghodi for Wedding in Dehradun | Groom Entry',
+    seoTitle: 'Royal Baggi & Ghodi in Dehradun | Wedding Band Baraat',
     seoDescription:
-      'Book a royal baggi and decorated ghodi for your wedding in Dehradun. Grand groom entry with band and dhol. Great Popular Band, 35+ years. Get a free quote.',
+      'Book Royal Baggi & Ghodi in Dehradun for a grand wedding procession. Decorated chariots paired with the best wedding band in Dehradun. Call to book now!',
     keywords: [
       'baggi and ghodi for wedding in Dehradun',
       'ghodi for groom entry in Dehradun',
@@ -137,9 +137,9 @@ const ENHANCED_SERVICE_SEO: Record<string, EnhancedServiceSeoConfig> = {
   },
   'decorative-umbrella-lights': {
     canonicalPath: '/services/decorative-umbrella-lights',
-    seoTitle: 'Decorative Umbrella Lights for Wedding in Dehradun | Baraat',
+    seoTitle: 'Decorative Umbrella Lights in Dehradun | Baraat Lighting',
     seoDescription:
-      'Book decorative double-layer umbrella lights for your wedding baraat in Dehradun. Evening procession glow with band and dhol. Great Popular Band. Get a quote.',
+      'Light up your baraat with Decorative Umbrella Lights in Dehradun. Double-layer evening glow paired with our DJ on Wheels & wedding band in Dehradun. Book!',
     keywords: [
       'decorative umbrella lights for wedding in Dehradun',
       'baraat umbrella lights in Dehradun',
@@ -160,9 +160,9 @@ const ENHANCED_SERVICE_SEO: Record<string, EnhancedServiceSeoConfig> = {
   },
   'special-effects': {
     canonicalPath: '/services/special-effects',
-    seoTitle: 'Wedding Special Effects in Dehradun | Cold Pyro & CO2 Guns',
+    seoTitle: 'Wedding Special Effects in Dehradun | Cold Pyro & CO2',
     seoDescription:
-      'Book wedding special effects in Dehradun: CO2 guns, confetti shots, cold pyros, flame effects and flower showers for your baraat and entry. Get a free quote.',
+      'Book wedding special effects in Dehradun—CO2 guns, cold pyros, confetti & flower showers. Perfect with our DJ on Wheels in Dehradun & wedding band. Call us!',
     keywords: [
       'wedding special effects in Dehradun',
       'cold pyro for wedding in Dehradun',
@@ -186,9 +186,9 @@ const ENHANCED_SERVICE_SEO: Record<string, EnhancedServiceSeoConfig> = {
   },
   'relationship-managers': {
     canonicalPath: '/services/relationship-managers',
-    seoTitle: 'Wedding Coordinator in Dehradun | Baraat Relationship Manager',
+    seoTitle: 'Wedding Relationship Managers in Dehradun | Baraat Team',
     seoDescription:
-      'Get a dedicated wedding relationship manager in Dehradun for your baraat. Timeline planning, one point of contact and on-site coordination. Call Great Popular Band.',
+      'Dedicated wedding relationship managers in Dehradun for smooth baraat coordination. Seamless planning for our wedding band in Dehradun & DJ on Wheels team.',
     keywords: [
       'wedding coordinator in Dehradun',
       'baraat coordinator in Dehradun',

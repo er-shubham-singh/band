@@ -5,9 +5,9 @@ import { getSiteUrl } from '@/lib/api'
 import { fetchPublicWebsiteImages } from '@/lib/serverPublic'
 import { resolveWebsiteImage } from '@/lib/websiteImages'
 
-const LANDING_TITLE = 'Wedding Band in Dehradun Since 1990 | Great Popular Band'
+const LANDING_TITLE = 'Wedding Band in Dehradun | Great Popular Band - Book Now'
 const LANDING_DESCRIPTION =
-  "Looking for a wedding band in Dehradun? Explore Great Popular Band's wedding band teams, Punjabi Dhol, DJ on Wheels, royal baggi and baraat services. Contact us for a quote."
+  'Hire the best wedding band in Dehradun for your baraat and reception. Live brass music, royal stage energy & custom sets by Great Popular Band. Call today!'
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = getSiteUrl()
