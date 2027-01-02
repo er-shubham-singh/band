@@ -251,14 +251,7 @@ export default function VintageCarLandingView() {
               is a classic or luxury car, decorated with flowers and styling, that the groom
               uses for the wedding arrival or baraat entry. It gives a royal and timeless look,
               and it creates a strong photo moment as the groom reaches the venue. Many
-              families choose a{' '}
-              <Link
-                href="/services/vintage-cars"
-                className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-              >
-                decorated car for groom entry
-              </Link>{' '}
-              as an alternative to, or together with, a traditional ghodi or baggi.
+              families choose a decorated car for groom entry as an alternative to, or together with, a traditional ghodi or baggi.
             </p>
             <p className="mt-4 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
               See real groom arrivals and procession photographs in our{' '}
@@ -544,14 +537,7 @@ export default function VintageCarLandingView() {
             </h2>
             <div className="gold-divider w-20 mt-4" />
             <p className="mt-5 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-              Pair your{' '}
-              <Link
-                href="/services/vintage-cars"
-                className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-              >
-                wedding car
-              </Link>{' '}
-              with the rest of our baraat lineup for a seamless procession:
+              Pair your wedding car with the rest of our baraat lineup for a seamless procession:
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {[
@@ -853,14 +839,7 @@ export default function VintageCarLandingView() {
             ))}
           </div>
           <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-            Great Popular Band has 35+ years of experience and 5000+ weddings providing{' '}
-            <Link
-              href="/services/vintage-cars"
-              className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-            >
-              vintage car for wedding in Dehradun
-            </Link>{' '}
-            celebrations.
+            Great Popular Band has 35+ years of experience and 5000+ weddings providing vintage car for wedding in Dehradun celebrations.
           </p>
         </div>
       </section>

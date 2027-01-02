@@ -159,9 +159,19 @@ export async function queryPublicBlogs(params: URLSearchParams) {
   )
 
   const rawRows = (postsRes.data || []) as unknown as Array<Record<string, unknown>>
-  let mapped = rawRows
+  const allLivePosts = rawRows
     .filter((r) => isPostPubliclyLive(r, nowIso))
     .map((r) => mapBlogRow(r, categoriesMap, tagsMap))
+  const populatedCategoryIds = new Set(
+    allLivePosts
+      .map((p) => p.category?._id)
+      .filter((id): id is string => Boolean(id))
+  )
+  const activeCategories = categories.filter((c) =>
+    populatedCategoryIds.has(c._id)
+  )
+
+  let mapped = allLivePosts
 
   if (categorySlug && categorySlug !== 'all') {
     const cat = categories.find((c) => c.slug === categorySlug)
@@ -169,7 +179,7 @@ export async function queryPublicBlogs(params: URLSearchParams) {
       return {
         posts: [],
         featuredPost: null,
-        categories,
+        categories: activeCategories,
         pagination: { page, limit, total: 0, totalPages: 1 },
       }
     }
@@ -200,7 +210,7 @@ export async function queryPublicBlogs(params: URLSearchParams) {
   return {
     posts: paged,
     featuredPost,
-    categories,
+    categories: activeCategories,
     pagination: { page, limit, total, totalPages },
   }
 }
@@ -307,16 +317,30 @@ export async function queryPublicCategoryBySlug(slug: string, page = 1) {
   const limit = settings.postsPerPage || 9
   const nowIso = new Date().toISOString()
 
-  const { data: rows, error } = await supabase
-    .from('blog_posts')
-    .select(
-      'id, title, slug, excerpt, featured_image, category_id, tag_ids, author_name, author_role, author_bio, status, published_at, scheduled_for, is_featured, reading_time_minutes, word_count, headings, seo, views_count, created_at, updated_at'
-    )
-    .eq('category_id', category._id)
-    .or(`status.eq.published,and(status.eq.scheduled,scheduled_for.lte.${nowIso})`)
-    .order('published_at', { ascending: false, nullsFirst: false })
+  const [{ data: rows, error }, { data: activeCatRows }] = await Promise.all([
+    supabase
+      .from('blog_posts')
+      .select(
+        'id, title, slug, excerpt, featured_image, category_id, tag_ids, author_name, author_role, author_bio, status, published_at, scheduled_for, is_featured, reading_time_minutes, word_count, headings, seo, views_count, created_at, updated_at'
+      )
+      .eq('category_id', category._id)
+      .or(`status.eq.published,and(status.eq.scheduled,scheduled_for.lte.${nowIso})`)
+      .order('published_at', { ascending: false, nullsFirst: false }),
+    supabase
+      .from('blog_posts')
+      .select('category_id')
+      .or(`status.eq.published,and(status.eq.scheduled,scheduled_for.lte.${nowIso})`)
+      .not('category_id', 'is', null),
+  ])
 
   if (error) handleSupabaseDbError(error)
+
+  const populatedCategoryIds = new Set(
+    (activeCatRows || []).map((r) => String(r.category_id))
+  )
+  const activeCategories = categories.filter((c) =>
+    populatedCategoryIds.has(c._id)
+  )
 
   const allPosts = (rows || []).map((r) => mapBlogRow(r, categoriesMap, tagsMap))
   const total = allPosts.length
@@ -325,7 +349,7 @@ export async function queryPublicCategoryBySlug(slug: string, page = 1) {
 
   return {
     category,
-    categories,
+    categories: activeCategories,
     posts,
     pagination: { page, limit, total, totalPages },
   }

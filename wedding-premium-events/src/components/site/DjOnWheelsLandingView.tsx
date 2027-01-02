@@ -254,14 +254,7 @@ export default function DjOnWheelsLandingView() {
               floor travel with the groom’s family and guests.
             </p>
             <p className="mt-4 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-              Many families in Dehradun now choose a{' '}
-              <Link
-                href="/services/dj-on-wheels-in-dehradun"
-                className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-              >
-                Mobile DJ for wedding
-              </Link>{' '}
-              celebrations to add a modern party feel to the traditional baraat. Browse real
+              Many families in Dehradun now choose a Mobile DJ for wedding celebrations to add a modern party feel to the traditional baraat. Browse real
               procession visuals in our{' '}
               <Link
                 href="/gallery"
@@ -584,14 +577,7 @@ export default function DjOnWheelsLandingView() {
             </h2>
             <div className="gold-divider w-20 mt-4" />
             <p className="mt-5 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-              Many families book the{' '}
-              <Link
-                href="/services/dj-on-wheels-in-dehradun"
-                className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-              >
-                Baraat DJ
-              </Link>{' '}
-              together with other baraat services. We can build a custom package that
+              Many families book the Baraat DJ together with other baraat services. We can build a custom package that
               includes:
             </p>
             <ul className="mt-5 space-y-3 text-sm sm:text-base" style={{ color: 'var(--text-mid)' }}>
@@ -909,14 +895,7 @@ export default function DjOnWheelsLandingView() {
             ))}
           </div>
           <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-            Great Popular Band has 35+ years of experience and 5000+ weddings providing{' '}
-            <Link
-              href="/services/dj-on-wheels-in-dehradun"
-              className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-            >
-              DJ on Wheels in Dehradun
-            </Link>
-            .
+            Great Popular Band has 35+ years of experience and 5000+ weddings providing DJ on Wheels in Dehradun.
           </p>
         </div>
       </section>

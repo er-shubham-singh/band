@@ -248,27 +248,14 @@ export default function UmbrellaLightsLandingView() {
             </h2>
             <div className="gold-divider w-20 mt-4" />
             <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-              <Link
-                href="/services/decorative-umbrella-lights"
-                className="underline decoration-[#b8933f]/70 underline-offset-4 font-semibold hover:text-[#9b1c1c]"
-              >
-                Decorative umbrella lights
-              </Link>
-              , often called{' '}
+              <strong className="font-semibold text-[#4a0e0e]">Decorative umbrella lights</strong>, often called{' '}
               <strong className="font-semibold text-[#4a0e0e]">chatri lights</strong>, are
               lit decorative umbrellas used in a wedding procession. They are arranged around
               or above the baraat to create a glowing canopy of light. A double-layer design
               adds more depth and a richer look, especially after sunset.
             </p>
             <p className="mt-4 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-              Together with the band, dhol and groom entry,{' '}
-              <Link
-                href="/services/decorative-umbrella-lights"
-                className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-              >
-                baraat lights
-              </Link>{' '}
-              give the procession a royal, festive and photo-ready look. See evening baraat
+              Together with the band, dhol and groom entry, baraat lights give the procession a royal, festive and photo-ready look. See evening baraat
               lighting in our{' '}
               <Link
                 href="/gallery"
@@ -842,14 +829,7 @@ export default function UmbrellaLightsLandingView() {
             ))}
           </div>
           <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-            Great Popular Band has 35+ years of experience and 5000+ weddings providing{' '}
-            <Link
-              href="/services/decorative-umbrella-lights"
-              className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-            >
-              chatri lights for baraat
-            </Link>{' '}
-            celebrations across Uttarakhand.
+            Great Popular Band has 35+ years of experience and 5000+ weddings providing chatri lights for baraat celebrations across Uttarakhand.
           </p>
         </div>
       </section>

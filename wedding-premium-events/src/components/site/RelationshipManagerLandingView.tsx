@@ -250,13 +250,7 @@ export default function RelationshipManagerLandingView() {
             <div className="gold-divider w-20 mt-4" />
             <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
               A{' '}
-              <Link
-                href="/services/relationship-managers"
-                className="underline decoration-[#b8933f]/70 underline-offset-4 font-semibold hover:text-[#9b1c1c]"
-              >
-                dedicated relationship manager
-              </Link>
-              , also called an event coordinator, is the person who manages communication
+              <strong className="font-semibold text-[#4a0e0e]">dedicated relationship manager</strong>, also called an event coordinator, is the person who manages communication
               and timing for your baraat services. Instead of calling the band, the dhol
               team, the DJ and the car provider separately, you talk to one person. The
               relationship manager collects your plan, builds the baraat timeline, informs
@@ -775,21 +769,7 @@ export default function RelationshipManagerLandingView() {
             ))}
           </div>
           <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-            Great Popular Band has 35+ years of experience and 5000+ weddings providing{' '}
-            <Link
-              href="/services/relationship-managers"
-              className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-            >
-              baraat coordination
-            </Link>{' '}
-            and{' '}
-            <Link
-              href="/services/relationship-managers"
-              className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-            >
-              wedding coordinator in Dehradun
-            </Link>{' '}
-            support.
+            Great Popular Band has 35+ years of experience and 5000+ weddings providing baraat coordination and wedding coordinator in Dehradun support.
           </p>
         </div>
       </section>

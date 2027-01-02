@@ -53,6 +53,8 @@ const ALLOWED_ATTR = [
   'class',
 ]
 
+const DEAD_EXTERNAL_HOSTS = new Set(['ueppcb.uk.gov.in'])
+
 export function sanitizeBlogHtml(rawHtml: string): string {
   if (!rawHtml) return ''
   return sanitizeHtml(rawHtml, {
@@ -63,5 +65,19 @@ export function sanitizeBlogHtml(rawHtml: string): string {
     allowedSchemes: ['http', 'https', 'mailto', 'tel'],
     allowedSchemesAppliedToAttributes: ['href', 'src'],
     allowProtocolRelative: false,
+    transformTags: {
+      a: (tagName, attribs) => {
+        const href = attribs.href || ''
+        try {
+          const parsed = new URL(href)
+          if (DEAD_EXTERNAL_HOSTS.has(parsed.hostname.toLowerCase())) {
+            return { tagName: 'span', attribs: {} }
+          }
+        } catch {
+          // Non-absolute URL; leave intact
+        }
+        return { tagName, attribs }
+      },
+    },
   })
 }

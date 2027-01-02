@@ -23,7 +23,17 @@ import {
   dehradunServiceAreas,
 } from '@/data/weddingBandDehradun'
 
-const landingServices = [
+interface DehradunServiceCard {
+  title: string
+  imageKey: string
+  image: string
+  imagePosition: string
+  alt: string
+  description: string
+  links: Array<{ label: string; href: string }>
+}
+
+const landingServices: DehradunServiceCard[] = [
   {
     title: 'Wedding Band Teams',
     imageKey: 'services.wedding-band-teams',
@@ -32,7 +42,7 @@ const landingServices = [
     alt: 'Wedding band leading a baraat procession in Dehradun',
     description:
       'Uniformed brass band musicians performing classic wedding tunes, Bollywood melodies, and ceremonial fanfare for Dehradun baraats and venue arrivals.',
-    links: [{ label: 'Explore Wedding Band', href: '/services/wedding-band-in-dehradun' }],
+    links: [],
   },
   {
     title: 'Punjabi Dhol and Nagada',
@@ -141,21 +151,21 @@ export default function DehradunLandingView() {
                 Great Popular Band is a wedding band in Dehradun, Uttarakhand, serving
                 families since 1990. We provide live wedding band teams,{' '}
                 <Link
-                  href="/punjabi-dhol-nagada-in-dehradun"
+                  href="/services/punjabi-dhol-nagada"
                   className="underline decoration-[#D4AF37]/70 underline-offset-4 hover:text-[#F4D06F]"
                 >
                   Punjabi Dhol and Nagada
                 </Link>
                 ,{' '}
                 <Link
-                  href="/dj-on-wheels-in-dehradun"
+                  href="/services/dj-on-wheels-in-dehradun"
                   className="underline decoration-[#D4AF37]/70 underline-offset-4 hover:text-[#F4D06F]"
                 >
                   DJ on Wheels
                 </Link>
                 ,{' '}
                 <Link
-                  href="/vintage-car-for-wedding-in-dehradun"
+                  href="/services/vintage-cars"
                   className="underline decoration-[#D4AF37]/70 underline-offset-4 hover:text-[#F4D06F]"
                 >
                   vintage car
@@ -456,21 +466,23 @@ export default function DehradunLandingView() {
                   >
                     {item.description}
                   </p>
-                  <div
-                    className="mt-5 pt-4 flex flex-wrap gap-3"
-                    style={{ borderTop: '1px solid rgba(184,147,63,0.15)' }}
-                  >
-                    {item.links.map((l) => (
-                      <Link
-                        key={l.href}
-                        href={l.href}
-                        className="text-xs font-semibold inline-flex items-center gap-1 hover:underline"
-                        style={{ color: 'var(--crimson)' }}
-                      >
-                        {l.label} <span aria-hidden="true">→</span>
-                      </Link>
-                    ))}
-                  </div>
+                  {item.links.length > 0 && (
+                    <div
+                      className="mt-5 pt-4 flex flex-wrap gap-3"
+                      style={{ borderTop: '1px solid rgba(184,147,63,0.15)' }}
+                    >
+                      {item.links.map((l) => (
+                        <Link
+                          key={l.href}
+                          href={l.href}
+                          className="text-xs font-semibold inline-flex items-center gap-1 hover:underline"
+                          style={{ color: 'var(--crimson)' }}
+                        >
+                          {l.label} <span aria-hidden="true">→</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </article>
             ))}

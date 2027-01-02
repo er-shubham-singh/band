@@ -250,12 +250,7 @@ export default function RoyalBaggiLandingView() {
             <div className="gold-divider w-20 mt-4" />
             <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
               In a North Indian wedding, the{' '}
-              <Link
-                href="/services/royal-baggi-ghodi"
-                className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-              >
-                ghodi for groom entry
-              </Link>{' '}
+              <strong className="font-semibold text-[#4a0e0e]">ghodi for groom entry</strong>{' '}
               is a decorated horse on which the groom arrives for the baraat. The{' '}
               <strong className="font-semibold text-[#4a0e0e]">royal baggi</strong> is a
               decorated royal carriage or chariot, usually drawn by horses, used for a grand
@@ -549,12 +544,7 @@ export default function RoyalBaggiLandingView() {
           >
             <p className="text-sm sm:text-base leading-7 m-0" style={{ color: 'var(--maroon)' }}>
               You can also combine them, for example a ghodi for the baraat start and a{' '}
-              <Link
-                href="/services/vintage-cars"
-                className="underline decoration-[#b8933f]/70 underline-offset-4 font-semibold hover:text-[#9b1c1c]"
-              >
-                vintage car
-              </Link>{' '}
+              <strong className="font-semibold">vintage car</strong>{' '}
               for the final arrival. We help you choose based on your wedding theme, route
               and season.
             </p>
@@ -955,14 +945,7 @@ export default function RoyalBaggiLandingView() {
             ))}
           </div>
           <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-            Great Popular Band has 35+ years of experience and 5000+ weddings providing{' '}
-            <Link
-              href="/services/royal-baggi-ghodi"
-              className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-            >
-              baggi and ghodi for wedding in Dehradun
-            </Link>
-            .
+            Great Popular Band has 35+ years of experience and 5000+ weddings providing baggi and ghodi for wedding in Dehradun.
           </p>
         </div>
       </section>

@@ -470,14 +470,7 @@ export default function PunjabiDholLandingView() {
             </h2>
             <div className="gold-divider w-20 mt-4" />
             <p className="mt-5 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-              Many families book{' '}
-              <Link
-                href="/services/punjabi-dhol-nagada"
-                className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-              >
-                dhol and nagada for baraat
-              </Link>{' '}
-              together with other baraat services. We can build a custom package that
+              Many families book dhol and nagada for baraat together with other baraat services. We can build a custom package that
               includes:
             </p>
             <ul className="mt-5 space-y-3 text-sm sm:text-base" style={{ color: 'var(--text-mid)' }}>
@@ -797,14 +790,7 @@ export default function PunjabiDholLandingView() {
             ))}
           </div>
           <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-            Great Popular Band has 35+ years of experience and 5000+ weddings as a trusted{' '}
-            <Link
-              href="/services/punjabi-dhol-nagada"
-              className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-            >
-              Punjabi dhol in Dehradun
-            </Link>{' '}
-            team.
+            Great Popular Band has 35+ years of experience and 5000+ weddings as a trusted Punjabi dhol in Dehradun team.
           </p>
         </div>
       </section>

@@ -251,12 +251,7 @@ export default function SpecialEffectsLandingView() {
               </h2>
               <div className="gold-divider w-20 mt-4" />
               <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-                <Link
-                  href="/services/special-effects"
-                  className="underline decoration-[#b8933f]/70 underline-offset-4 font-semibold hover:text-[#9b1c1c]"
-                >
-                  Wedding special effects in Dehradun
-                </Link>{' '}
+                <strong className="font-semibold text-[#4a0e0e]">Wedding special effects in Dehradun</strong>{' '}
                 are visual effects used at key moments of the baraat and the celebration, such
                 as the groom’s entry, the arrival at the venue or the stage entry. They add
                 drama, colour and excitement to photos and videos, and they make the moment
@@ -885,14 +880,7 @@ export default function SpecialEffectsLandingView() {
             ))}
           </div>
           <p className="mt-6 text-base leading-8" style={{ color: 'var(--text-mid)' }}>
-            Great Popular Band has 35+ years of experience and 5000+ weddings providing{' '}
-            <Link
-              href="/services/special-effects"
-              className="underline decoration-[#b8933f]/70 underline-offset-4 font-medium hover:text-[#9b1c1c]"
-            >
-              cold pyro for wedding
-            </Link>{' '}
-            entries and confetti moments.
+            Great Popular Band has 35+ years of experience and 5000+ weddings providing cold pyro for wedding entries and confetti moments.
           </p>
         </div>
       </section>
